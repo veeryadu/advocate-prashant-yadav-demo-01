@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | Advocate Prashant Yadav</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#071426,#142b46,#071426);
+ color:#fff
+}
+.login{
+ width:100%;max-width:410px;padding:32px 25px;
+ background:#10233beF;border:1px solid #c9a45c;
+ border-radius:18px;box-shadow:0 15px 50px #0008
+}
+h1{text-align:center;color:#e5c47c;font-size:25px}
+p{text-align:center;color:#cbd5e1;line-height:1.5}
+label{display:block;margin:18px 0 7px}
+input{
+ width:100%;padding:14px;border-radius:9px;
+ border:1px solid #64748b;background:#071426;
+ color:white;font-size:16px
+}
+button{
+ width:100%;padding:14px;margin-top:22px;
+ border:0;border-radius:9px;background:#d7b46b;
+ color:#111827;font-weight:bold;font-size:16px
+}
+#message{margin-top:16px;color:#fca5a5;text-align:center}
+.small{text-align:center;font-size:12px;color:#94a3b8;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="login">
+<h1>Admin Login</h1>
+<p>Advocate Prashant Yadav<br>Website Management Portal</p>
+
+<form id="loginForm">
+<label>Email Address</label>
+<input id="email" type="email" required autocomplete="username" placeholder="Admin email">
+
+<label>Password</label>
+<input id="password" type="password" required autocomplete="current-password" placeholder="Admin password">
+
+<button id="loginButton" type="submit">Login to Dashboard</button>
+</form>
+
+<div id="message"></div>
+<div class="small">Authorized administrator access only</div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://ozkxorjvkryosimewbmb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Xaknprt_uyiVgcOTkx3cqg_xkAnp_mt";
+
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("loginButton");
+
+form.addEventListener("submit",async function(e){
+ e.preventDefault();
+ message.style.color="#fbbf24";
+ message.textContent="Please wait...";
+ button.disabled=true;
+
+ try{
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error) throw error;
+
+  const {data:profile,error:profileError}=await db
+   .from("profiles")
+   .select("role")
+   .eq("id",data.user.id)
+   .single();
+
+  if(profileError || !profile || profile.role!=="admin"){
+   await db.auth.signOut();
+   throw new Error("इस अकाउंट को Admin अनुमति नहीं मिली है।");
+  }
+
+  message.style.color="#86efac";
+  message.textContent="Login successful. Opening dashboard...";
+
+  window.location.href="admin.html";
+ }catch(error){
+  message.style.color="#fca5a5";
+  message.textContent=error.message || "Login failed.";
+ }finally{
+  button.disabled=false;
+ }
+});
+</script>
+</body>
+</html>
