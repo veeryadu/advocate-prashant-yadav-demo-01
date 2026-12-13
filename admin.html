@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | Advocate Prashant Yadav</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#0b1c32;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h2{margin:0;font-size:19px}
+button{border:0;padding:10px 14px;border-radius:7px;background:#c7a45d;color:#111;font-weight:bold;cursor:pointer}
+.logout{background:#fff;color:#111}
+nav{display:flex;gap:8px;padding:14px;overflow:auto;background:#fff}
+nav button{white-space:nowrap;background:#e2e8f0}
+nav button.active{background:#0b1c32;color:white}
+main{padding:16px;max-width:1100px;margin:auto}
+.panel{background:white;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 3px 12px #0000000b}
+h3{margin-top:0;color:#142b46}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#fff;padding:18px;border-radius:12px;box-shadow:0 3px 12px #0000000b}
+.stat strong{font-size:27px;display:block;color:#a47b31;margin-top:8px}
+input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}
+textarea{min-height:90px}
+.item{border:1px solid #e2e8f0;border-radius:9px;padding:13px;margin:10px 0;overflow-wrap:anywhere}
+.item p{white-space:pre-wrap;line-height:1.5}
+.muted{color:#64748b;font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger{background:#fee2e2;color:#991b1b}
+.green{background:#dcfce7;color:#166534}
+#notice{padding:12px;border-radius:8px;margin-bottom:12px;display:none;overflow-wrap:anywhere}
+.hidden{display:none}
+@media(max-width:500px){header h2{font-size:16px}main{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<h2>Advocate Admin Dashboard</h2>
+<button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<nav>
+<button class="active" data-tab="home">Dashboard</button>
+<button data-tab="enquiries">Enquiries</button>
+<button data-tab="appointments">Appointments</button>
+<button data-tab="services">Services</button>
+<button data-tab="reviews">Reviews</button>
+</nav>
+
+<main>
+<div id="notice"></div>
+
+<section id="home" class="tab">
+<h3>Website Overview</h3>
+<div class="stats">
+<div class="stat">Total Enquiries<strong id="enquiryCount">—</strong></div>
+<div class="stat">Appointments<strong id="appointmentCount">—</strong></div>
+<div class="stat">Services<strong id="serviceCount">—</strong></div>
+<div class="stat">Published Reviews<strong id="reviewCount">—</strong></div>
+</div>
+<div class="panel" style="margin-top:16px">
+<h3>Welcome, Admin</h3>
+<p>यहाँ से आप वेबसाइट की enquiries, appointments, services और reviews देख सकते हैं।</p>
+<p class="muted">डेटा Supabase Database से लोड होता है।</p>
+<button onclick="refreshAll()">Refresh Data</button>
+</div>
+</section>
+
+<section id="enquiries" class="tab hidden">
+<div class="panel">
+<h3>Customer Enquiries</h3>
+<div id="enquiryList">Loading...</div>
+</div>
+</section>
+
+<section id="appointments" class="tab hidden">
+<div class="panel">
+<h3>Appointment Requests</h3>
+<div id="appointmentList">Loading...</div>
+</div>
+</section>
+
+<section id="services" class="tab hidden">
+<div class="panel">
+<h3>Add New Service</h3>
+<label>Service Name</label>
+<input id="serviceTitle" placeholder="जैसे Civil Law">
+<label>Description</label>
+<textarea id="serviceDescription" placeholder="Service की जानकारी"></textarea>
+<button id="addServiceBtn">Add Service</button>
+</div>
+<div class="panel">
+<h3>Manage Services</h3>
+<div id="serviceList">Loading...</div>
+</div>
+</section>
+
+<section id="reviews" class="tab hidden">
+<div class="panel">
+<h3>Customer Reviews</h3>
+<div id="reviewList">Loading...</div>
+</div>
+</section>
+</main>
+
+<script>
+const URL="https://ozkxorjvkryosimewbmb.supabase.co";
+const KEY="sb_publishable_Xaknprt_uyiVgcOTkx3cqg_xkAnp_mt";
+const db=window.supabase.createClient(URL,KEY);
+
+const notice=document.getElementById("notice");
+function showNotice(message,ok=false){
+ notice.style.display="block";
+ notice.style.background=ok?"#dcfce7":"#fee2e2";
+ notice.style.color=ok?"#166534":"#991b1b";
+ notice.textContent=message;
+}
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+async function requireAdmin(){
+ const {data:{session},error}=await db.auth.getSession();
+ if(error||!session){location.replace("login.html");return false}
+ const {data:profile,error:pe}=await db.from("profiles")
+ .select("full_name,role").eq("id",session.user.id).single();
+ if(pe||!profile||profile.role!=="admin"){
+ await db.auth.signOut();
+ location.replace("login.html");
+ return false;
+ }
+ return true;
+}
+document.getElementById("logoutBtn").onclick=async()=>{
+ await db.auth.signOut();
+ location.replace("login.html");
+};
+
+document.querySelectorAll("nav button").forEach(btn=>{
+ btn.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.querySelectorAll(".tab").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(btn.dataset.tab).classList.remove("hidden");
+ };
+});
+
+async function loadEnquiries(){
+ const box=document.getElementById("enquiryList");
+ box.textContent="Loading...";
+ const {data,error}=await db.from("enquiries").select("*").order("id",{ascending:false}).limit(100);
+ if(error){box.textContent="Enquiries लोड नहीं हुईं: "+error.message;return}
+ document.getElementById("enquiryCount").textContent=data.length;
+ box.innerHTML=data.length?data.map(x=>`
+ <div class="item">
+ <b>${esc(x.customer_name)}</b>
+ <p>Phone: ${esc(x.phone)}<br>Subject: ${esc(x.subject)}<br>Message: ${esc(x.message)}</p>
+ <p class="muted">Status: ${esc(x.status||"New")}</p>
+ <div class="actions">
+ <select id="enq-${esc(x.id)}">
+ ${["new","contacted","resolved","closed"].map(s=>`<option value="${s}" ${x.status===s?"selected":""}>${s}</option>`).join("")}
+ </select>
+ <button onclick="updateStatus('enquiries','${esc(x.id)}','enq-${esc(x.id)}')">Save Status</button>
+ </div>
+ </div>`).join(""):"अभी कोई enquiry नहीं है।";
+}
+async function loadAppointments(){
+ const box=document.getElementById("appointmentList");
+ box.textContent="Loading...";
+ const {data,error}=await db.from("appointments").select("*").order("id",{ascending:false}).limit(100);
+ if(error){box.textContent="Appointments लोड नहीं हुईं: "+error.message;return}
+ document.getElementById("appointmentCount").textContent=data.length;
+ box.innerHTML=data.length?data.map(x=>`
+ <div class="item">
+ <b>${esc(x.customer_name)}</b>
+ <p>Phone: ${esc(x.phone)}<br>Date: ${esc(x.appointment_date)}<br>Time: ${esc(x.appointment_time)}<br>Purpose: ${esc(x.purpose)}</p>
+ <p class="muted">Status: ${esc(x.status||"pending")}</p>
+ <div class="actions">
+ <select id="app-${esc(x.id)}">
+ ${["pending","approved","rejected","completed"].map(s=>`<option value="${s}" ${x.status===s?"selected":""}>${s}</option>`).join("")}
+ </select>
+ <button onclick="updateStatus('appointments','${esc(x.id)}','app-${esc(x.id)}')">Save Status</button>
+ </div>
+ </div>`).join(""):"अभी कोई appointment request नहीं है।";
+}
+async function updateStatus(table,id,selectId){
+ const status=document.getElementById(selectId).value;
+ const {error}=await db.from(table).update({status}).eq("id",id);
+ if(error){showNotice("Status update नहीं हुआ: "+error.message);return}
+ showNotice("Status update हो गया।",true);
+ table==="enquiries"?loadEnquiries():loadAppointments();
+}
+async function loadServices(){
+ const box=document.getElementById("serviceList");
+ box.textContent="Loading...";
+ const {data,error}=await db.from("services").select("*").order("sort_order");
+ if(error){box.textContent="Services लोड नहीं हुईं: "+error.message;return}
+ document.getElementById("serviceCount").textContent=data.length;
+ box.innerHTML=data.length?data.map(x=>`
+ <div class="item">
+ <b>${esc(x.title)}</b>
+ <p>${esc(x.description)}</p>
+ <p class="muted">Status: ${x.is_active?"Active":"Inactive"}</p>
+ <div class="actions">
+ <button onclick="toggleService('${esc(x.id)}',${!x.is_active})">${x.is_active?"Deactivate":"Activate"}</button>
+ <button class="danger" onclick="deleteService('${esc(x.id)}')">Delete</button>
+ </div>
+ </div>`).join(""):"कोई service नहीं मिली।";
+}
+document.getElementById("addServiceBtn").onclick=async()=>{
+ const title=document.getElementById("serviceTitle").value.trim();
+ const description=document.getElementById("serviceDescription").value.trim();
+ if(!title){showNotice("Service का नाम लिखें।");return}
+ const {error}=await db.from("services").insert({
+ title,description,is_active:true,sort_order:0
+ });
+ if(error){showNotice("Service save नहीं हुई: "+error.message);return}
+ document.getElementById("serviceTitle").value="";
+ document.getElementById("serviceDescription").value="";
+ showNotice("Service जोड़ दी गई।",true);
+ loadServices();
+};
+async function toggleService(id,is_active){
+ const {error}=await db.from("services").update({is_active}).eq("id",id);
+ if(error){showNotice("Update नहीं हुआ: "+error.message);return}
+ showNotice("Service update हो गई।",true);loadServices();
+}
+async function deleteService(id){
+ if(!confirm("क्या आप यह service हटाना चाहते हैं?"))return;
+ const {error}=await db.from("services").delete().eq("id",id);
+ if(error){showNotice("Delete नहीं हुआ: "+error.message);return}
+ showNotice("Service हटा दी गई।",true);loadServices();
+}
+async function loadReviews(){
+ const box=document.getElementById("reviewList");
+ box.textContent="Loading...";
+ const {data,error}=await db.from("reviews").select("*").order("id",{ascending:false}).limit(100);
+ if(error){box.textContent="Reviews लोड नहीं हुए: "+error.message;return}
+ document.getElementById("reviewCount").textContent=data.filter(x=>x.is_published).length;
+ box.innerHTML=data.length?data.map(x=>`
+ <div class="item">
+ <b>${esc(x.customer_name)}</b>
+ <p>${esc(x.review_text)}</p>
+ <p>Rating: ${esc(x.rating)} / 5</p>
+ <p class="muted">${x.is_published?"Published":"Not published"}</p>
+ <button onclick="toggleReview('${esc(x.id)}',${!x.is_published})">${x.is_published?"Unpublish":"Approve & Publish"}</button>
+ </div>`).join(""):"अभी कोई review नहीं है।";
+}
+async function toggleReview(id,is_published){
+ const {error}=await db.from("reviews").update({is_published}).eq("id",id);
+ if(error){showNotice("Review update नहीं हुआ: "+error.message);return}
+ showNotice("Review status update हो गया।",true);loadReviews();
+}
+async function refreshAll(){
+ await Promise.all([loadEnquiries(),loadAppointments(),loadServices(),loadReviews()]);
+}
+(async()=>{
+ if(await requireAdmin())await refreshAll();
+})();
+</script>
+</body>
+</html>
