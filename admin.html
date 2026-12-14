@@ -4,280 +4,196 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advocate Admin Dashboard</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#f1f4f8;
- color:#172033;
- font-family:Arial,sans-serif;
-}
-
-header{
- background:#0b1c32;
- color:white;
- padding:17px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
-}
-
+body{margin:0;background:#f1f4f8;color:#172033;font-family:Arial,sans-serif}
+header{background:#0b1c32;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 header h2{font-size:18px;margin:0}
-
-.logout{
- background:#fff;
- color:#0b1c32;
- border:0;
- border-radius:7px;
- padding:10px 15px;
- font-weight:bold;
-}
-
-nav{
- display:flex;
- gap:8px;
- overflow-x:auto;
- padding:12px;
- background:white;
- position:sticky;
- top:0;
- z-index:10;
- box-shadow:0 2px 8px #0000000b;
-}
-
-nav button{
- border:0;
- background:#e2e8f0;
- color:#172033;
- border-radius:7px;
- padding:12px 15px;
- white-space:nowrap;
- font-weight:bold;
-}
-
-nav button.active{
- background:#0b1c32;
- color:white;
-}
-
-main{
- max-width:1050px;
- margin:auto;
- padding:16px;
-}
-
+nav{display:flex;gap:7px;overflow-x:auto;padding:12px;background:white;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0001}
+nav button{border:0;background:#e2e8f0;color:#172033;border-radius:7px;padding:11px 13px;white-space:nowrap;font-weight:bold}
+nav button.active{background:#0b1c32;color:white}
+main{max-width:1100px;margin:auto;padding:15px}
 .page[hidden]{display:none!important}
-
-.panel,.stat{
- background:white;
- padding:17px;
- border-radius:12px;
- margin-bottom:15px;
- box-shadow:0 3px 12px #00000009;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:12px;
-}
-
-.stat{
- margin:0;
- font-size:14px;
-}
-
-.stat strong{
- display:block;
- color:#a47b31;
- font-size:27px;
- margin-top:9px;
-}
-
+.panel,.stat{background:white;padding:16px;border-radius:12px;margin-bottom:14px;box-shadow:0 3px 12px #0001}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{margin:0;font-size:13px}
+.stat strong{display:block;color:#a47b31;font-size:26px;margin-top:8px}
 h3{color:#142b46;margin-top:0}
-
 button{cursor:pointer}
-
-.action{
- border:0;
- border-radius:7px;
- padding:11px 14px;
- background:#c7a45d;
- color:#172033;
- font-weight:bold;
- margin:4px 3px 4px 0;
-}
-
-.danger{
- background:#fee2e2;
- color:#991b1b;
-}
-
-input,textarea,select{
- width:100%;
- padding:12px;
- border:1px solid #cbd5e1;
- border-radius:7px;
- margin:7px 0 13px;
- font:inherit;
- background:white;
-}
-
-textarea{min-height:95px;resize:vertical}
-
-.item{
- border:1px solid #e2e8f0;
- border-radius:9px;
- padding:14px;
- margin:12px 0;
- overflow-wrap:anywhere;
-}
-
-.item p{
- white-space:pre-wrap;
- line-height:1.5;
-}
-
-.muted{
- color:#64748b;
- font-size:13px;
-}
-
-#notice{
- display:none;
- padding:13px;
- border-radius:8px;
- margin-bottom:14px;
- overflow-wrap:anywhere;
- line-height:1.5;
-}
-
-.loading{color:#64748b}
-
-@media(min-width:650px){
- .stats{grid-template-columns:repeat(4,1fr)}
-}
-
-@media(max-width:400px){
- header h2{font-size:16px}
- main{padding:11px}
- .panel{padding:13px}
-}
+.action{border:0;border-radius:7px;padding:11px 13px;background:#c7a45d;color:#172033;font-weight:bold;margin:4px 3px 4px 0}
+.logout,.secondary{background:#e2e8f0;color:#172033;border:0;border-radius:7px;padding:10px 13px;font-weight:bold}
+.danger{background:#fee2e2;color:#991b1b}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;margin:7px 0 13px;font:inherit;background:white}
+textarea{min-height:85px;resize:vertical}
+.item{border:1px solid #e2e8f0;border-radius:9px;padding:13px;margin:12px 0;overflow-wrap:anywhere}
+.item p{white-space:pre-wrap;line-height:1.5}
+.muted{color:#64748b;font-size:13px;line-height:1.5}
+#notice{display:none;padding:13px;border-radius:8px;margin-bottom:14px;overflow-wrap:anywhere;line-height:1.5}
+.page-title{margin:5px 0 15px}
+img.gallery-photo{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin:8px 0}
+label{font-weight:bold;font-size:14px}
+.small{font-size:12px;color:#64748b}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:400px){header h2{font-size:16px}main{padding:10px}.panel{padding:12px}}
 </style>
 </head>
-
 <body>
 
 <header>
  <h2>Advocate Admin Panel</h2>
- <button class="logout" id="logout" type="button">Logout</button>
+ <div>
+  <span id="userRole" class="small" style="color:white"></span>
+  <button class="logout" id="logout">Logout</button>
+ </div>
 </header>
 
 <nav>
- <button type="button" class="active" data-tab="home">Dashboard</button>
- <button type="button" data-tab="enquiries">Enquiries</button>
- <button type="button" data-tab="appointments">Appointments</button>
- <button type="button" data-tab="services">Services</button>
- <button type="button" data-tab="reviews">Reviews</button>
+ <button class="active" data-tab="home">Dashboard</button>
+ <button data-tab="enquiries">Enquiries</button>
+ <button data-tab="appointments">Appointments</button>
+ <button data-tab="services" data-admin-only>Services</button>
+ <button data-tab="reviews" data-admin-only>Reviews</button>
+ <button data-tab="content" data-admin-only>Website Editor</button>
+ <button data-tab="gallery" data-admin-only>Gallery</button>
+ <button data-tab="staff" data-admin-only>Staff</button>
+ <button data-tab="analytics" data-admin-only>Analytics</button>
 </nav>
 
 <main>
-
 <div id="notice" role="status" aria-live="polite"></div>
 
 <!-- DASHBOARD -->
 <section class="page" id="home">
-
- <h3>Website Overview</h3>
-
+ <h3 class="page-title">Website Overview</h3>
  <div class="stats">
-  <div class="stat">
-   Total Enquiries
-   <strong id="ec">—</strong>
-  </div>
-
-  <div class="stat">
-   Appointments
-   <strong id="ac">—</strong>
-  </div>
-
-  <div class="stat">
-   Services
-   <strong id="sc">—</strong>
-  </div>
-
-  <div class="stat">
-   Published Reviews
-   <strong id="rc">—</strong>
-  </div>
+  <div class="stat">Total Enquiries<strong id="ec">—</strong></div>
+  <div class="stat">Appointments<strong id="ac">—</strong></div>
+  <div class="stat">Services<strong id="sc">—</strong></div>
+  <div class="stat">Published Reviews<strong id="rc">—</strong></div>
  </div>
-
  <div class="panel">
-  <h3>Welcome, Admin</h3>
-  <p>यहाँ से अपनी वेबसाइट की Enquiries, Appointments, Services और Reviews मैनेज करें।</p>
-  <p class="muted" id="connectionStatus">Supabase से कनेक्शन जाँचा जा रहा है...</p>
-  <button class="action" type="button" data-action="refresh">Refresh Data</button>
+  <h3>Welcome to Admin Panel</h3>
+  <p>यहाँ से वेबसाइट और ग्राहक अनुरोध मैनेज करें।</p>
+  <p class="muted" id="connectionStatus">कनेक्शन जाँचा जा रहा है...</p>
+  <button class="action" data-action="refresh">Refresh Data</button>
  </div>
-
 </section>
 
 <!-- ENQUIRIES -->
 <section class="page" id="enquiries" hidden>
-
  <div class="panel">
   <h3>Customer Enquiries</h3>
-  <div id="enquiryList" class="loading">डेटा लोड हो रहा है...</div>
+  <div id="enquiryList">Loading...</div>
  </div>
-
 </section>
 
 <!-- APPOINTMENTS -->
 <section class="page" id="appointments" hidden>
-
  <div class="panel">
   <h3>Appointment Requests</h3>
-  <p class="muted">Appointment Request मिलने का अर्थ Booking Confirm होना नहीं है। पुष्टि Advocate द्वारा की जाएगी।</p>
-  <div id="appointmentList" class="loading">डेटा लोड हो रहा है...</div>
+  <p class="muted">Request मिलने से Appointment Confirm नहीं होती। पुष्टि Advocate द्वारा की जाएगी।</p>
+  <div id="appointmentList">Loading...</div>
  </div>
-
 </section>
 
 <!-- SERVICES -->
 <section class="page" id="services" hidden>
-
  <div class="panel">
   <h3>Add New Service</h3>
-
-  <label for="serviceTitle">Service Name</label>
-  <input id="serviceTitle" maxlength="150" placeholder="जैसे: Civil Law">
-
-  <label for="serviceDescription">Service Description</label>
-  <textarea id="serviceDescription" maxlength="2000" placeholder="Service की जानकारी लिखें"></textarea>
-
-  <button class="action" type="button" data-action="add-service">Add Service</button>
+  <label>Service Name</label>
+  <input id="serviceTitle" maxlength="150" placeholder="जैसे Civil Law">
+  <label>Description</label>
+  <textarea id="serviceDescription" maxlength="2000"></textarea>
+  <button class="action" data-action="add-service">Add Service</button>
  </div>
-
  <div class="panel">
   <h3>Manage Services</h3>
-  <div id="serviceList" class="loading">डेटा लोड हो रहा है...</div>
+  <div id="serviceList">Loading...</div>
  </div>
-
 </section>
 
 <!-- REVIEWS -->
 <section class="page" id="reviews" hidden>
-
  <div class="panel">
   <h3>Customer Reviews</h3>
-  <p class="muted">केवल वास्तविक और अनुमति प्राप्त Reviews को Publish करें।</p>
-  <div id="reviewList" class="loading">डेटा लोड हो रहा है...</div>
+  <p class="muted">केवल वास्तविक और अनुमति प्राप्त Reviews Publish करें।</p>
+  <div id="reviewList">Loading...</div>
  </div>
+</section>
 
+<!-- WEBSITE CONTENT EDITOR -->
+<section class="page" id="content" hidden>
+ <div class="panel">
+  <h3>Website Content Editor</h3>
+  <p class="muted">यहाँ बदलाव Save करने के बाद Public Website को भी Supabase से Content पढ़ना होगा।</p>
+  <label>Hero Title</label>
+  <input id="c_hero_title">
+  <label>Hero Subtitle</label>
+  <textarea id="c_hero_subtitle"></textarea>
+  <label>About Title</label>
+  <input id="c_about_title">
+  <label>About Text</label>
+  <textarea id="c_about_text"></textarea>
+  <label>Phone Number</label>
+  <input id="c_phone" inputmode="tel">
+  <label>Office Address</label>
+  <textarea id="c_address"></textarea>
+  <label>Office Timing</label>
+  <input id="c_office_timing">
+  <button class="action" data-action="save-content">Save Website Content</button>
+  <button class="secondary" data-action="load-content">Reload Content</button>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section class="page" id="gallery" hidden>
+ <div class="panel">
+  <h3>Upload Gallery Photo</h3>
+  <label>Photo Title</label>
+  <input id="galleryTitle" maxlength="150" placeholder="Photo का नाम">
+  <label>Select Photo</label>
+  <input id="galleryFile" type="file" accept="image/jpeg,image/png,image/webp">
+  <p class="muted">अधिकतम 5 MB की JPG, PNG या WebP फोटो चुनें।</p>
+  <button class="action" data-action="upload-gallery">Upload Photo</button>
+ </div>
+ <div class="panel">
+  <h3>Manage Gallery</h3>
+  <div id="galleryList">Loading...</div>
+ </div>
+</section>
+
+<!-- STAFF -->
+<section class="page" id="staff" hidden>
+ <div class="panel">
+  <h3>Staff Accounts & Roles</h3>
+  <p class="muted">
+   यहाँ पहले से Supabase Authentication में बनाए गए Users के Profiles मैनेज होंगे।
+   नया Login User पहले Supabase Authentication में बनाना होगा।
+   केवल Profile Row जोड़ने से Login Account नहीं बनता।
+  </p>
+  <div id="staffList">Loading...</div>
+ </div>
+</section>
+
+<!-- ANALYTICS -->
+<section class="page" id="analytics" hidden>
+ <div class="panel">
+  <h3>Website Analytics</h3>
+  <div class="stats">
+   <div class="stat">Enquiries<strong id="anEnquiries">—</strong></div>
+   <div class="stat">Appointments<strong id="anAppointments">—</strong></div>
+   <div class="stat">Services<strong id="anServices">—</strong></div>
+   <div class="stat">Reviews<strong id="anReviews">—</strong></div>
+   <div class="stat">Gallery Photos<strong id="anGallery">—</strong></div>
+   <div class="stat">Activities<strong id="anActivities">—</strong></div>
+  </div>
+  <button class="action" data-action="load-analytics">Refresh Analytics</button>
+ </div>
+ <div class="panel">
+  <h3>Recent Activity Logs</h3>
+  <div id="activityList">Loading...</div>
+ </div>
 </section>
 
 </main>
@@ -286,106 +202,104 @@ textarea{min-height:95px;resize:vertical}
 "use strict";
 
 /* SUPABASE CONFIG */
+const SUPABASE_URL="https://ozkxorjvkryosimewbmb.supabase.co";
+const SUPABASE_KEY="sb_publishable_Xaknprt_uyiVgcOTkx3cqg_xkAnp_mt";
 
-const SUPABASE_URL =
-"https://ozkxorjvkryosimewbmb.supabase.co";
+let db=null;
+let isAdmin=false;
+let isAuthorized=false;
+let currentUserId=null;
+let currentUserName="";
 
-const SUPABASE_KEY =
-"sb_publishable_Xaknprt_uyiVgcOTkx3cqg_xkAnp_mt";
-
-let db = null;
-let isAdmin = false;
-let loadingData = false;
-
-/* COMMON HELPERS */
-
+/* HELPERS */
 function notice(message,success=false){
  const box=document.getElementById("notice");
-
  box.style.display="block";
  box.style.background=success?"#dcfce7":"#fee2e2";
  box.style.color=success?"#166534":"#991b1b";
  box.textContent=message;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function escapeHTML(value){
- return String(value ?? "").replace(/[&<>"']/g,function(c){
-  return {
-   "&":"&amp;",
-   "<":"&lt;",
-   ">":"&gt;",
-   '"':"&quot;",
-   "'":"&#39;"
-  }[c];
- });
-}
-
-function showLoading(id,message="डेटा लोड हो रहा है..."){
- document.getElementById(id).textContent=message;
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function showError(id,error){
  document.getElementById(id).textContent=
- "डेटा लोड नहीं हुआ: "+(error?.message || "Unknown error");
+ "Error: "+(error?.message||"Unknown error");
 }
 
-/* TAB NAVIGATION */
+function showLoading(id){
+ document.getElementById(id).textContent="डेटा लोड हो रहा है...";
+}
 
-function openTab(tabName){
+function setValue(id,value){
+ document.getElementById(id).value=value??"";
+}
 
- const allowed=[
-  "home",
-  "enquiries",
-  "appointments",
-  "services",
-  "reviews"
- ];
+function getValue(id){
+ return document.getElementById(id).value.trim();
+}
 
- if(!allowed.includes(tabName))return;
+/* ACTIVITY LOG */
+async function logActivity(action,details){
+ try{
+  await db.from("activity_logs").insert({
+   user_id:currentUserId,
+   action:action,
+   details:details
+  });
+ }catch(error){
+  console.warn("Activity log could not be saved:",error.message);
+ }
+}
 
- document.querySelectorAll(".page").forEach(page=>{
-  page.hidden=page.id!==tabName;
+/* TAB CONTROL */
+const adminTabs=["services","reviews","content","gallery","staff","analytics"];
+const allTabs=["home","enquiries","appointments",...adminTabs];
+
+function openTab(name){
+ if(!allTabs.includes(name))return;
+ if(adminTabs.includes(name)&&!isAdmin)return;
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.hidden=p.id!==name;
  });
 
- document.querySelectorAll("nav button").forEach(button=>{
-  button.classList.toggle(
-   "active",
-   button.dataset.tab===tabName
-  );
+ document.querySelectorAll("nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===name);
  });
 
- if(!isAdmin)return;
+ if(!isAuthorized)return;
 
- if(tabName==="enquiries")loadEnquiries();
- if(tabName==="appointments")loadAppointments();
- if(tabName==="services")loadServices();
- if(tabName==="reviews")loadReviews();
+ if(name==="enquiries")loadEnquiries();
+ if(name==="appointments")loadAppointments();
+ if(name==="services")loadServices();
+ if(name==="reviews")loadReviews();
+ if(name==="content")loadContent();
+ if(name==="gallery")loadGallery();
+ if(name==="staff")loadStaff();
+ if(name==="analytics")loadAnalytics();
 }
 
 document.querySelectorAll("nav button").forEach(button=>{
- button.addEventListener("click",()=>{
-  openTab(button.dataset.tab);
- });
+ button.addEventListener("click",()=>openTab(button.dataset.tab));
 });
 
-/* LOGIN AND ADMIN VERIFICATION */
-
+/* AUTHENTICATION */
 async function start(){
-
  try{
-
   if(!window.supabase){
-   notice("Supabase Library लोड नहीं हुई। Internet चेक करके Reload करें।");
+   notice("Supabase Library लोड नहीं हुई। Internet चेक करें।");
    return;
   }
 
-  db=window.supabase.createClient(
-   SUPABASE_URL,
-   SUPABASE_KEY
-  );
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
   const {data,error}=await db.auth.getSession();
-
   if(error)throw error;
 
   if(!data.session){
@@ -393,218 +307,128 @@ async function start(){
    return;
   }
 
-  const userId=data.session.user.id;
+  currentUserId=data.session.user.id;
 
   const {data:profile,error:profileError}=await db
    .from("profiles")
-   .select("role")
-   .eq("id",userId)
+   .select("full_name,role,is_active")
+   .eq("id",currentUserId)
    .maybeSingle();
 
   if(profileError)throw profileError;
 
-  if(!profile || profile.role!=="admin"){
+  if(!profile||profile.is_active===false||
+     !["admin","staff"].includes(profile.role)){
    await db.auth.signOut();
-   notice("इस अकाउंट को Admin अनुमति नहीं मिली है।");
+   notice("इस Account को Admin/Staff अनुमति नहीं है या Account Inactive है।");
    setTimeout(()=>location.replace("login.html"),1800);
    return;
   }
 
-  isAdmin=true;
+  isAdmin=profile.role==="admin";
+  isAuthorized=true;
+  currentUserName=profile.full_name||"User";
+
+  document.getElementById("userRole").textContent=
+   currentUserName+" | "+profile.role;
+
+  if(!isAdmin){
+   document.querySelectorAll("[data-admin-only]").forEach(el=>el.hidden=true);
+  }
 
   document.getElementById("connectionStatus").textContent=
-   "Supabase Connected | Admin Verified";
+   "Supabase Connected | "+profile.role+" Verified";
 
-  notice("Admin Login सफल।",true);
-
+  notice("Login सफल।",true);
+  await logActivity("login","Admin Panel Login");
   await refreshAll();
 
  }catch(error){
-
   notice("Login / Database Error: "+error.message);
-
-  document.getElementById("connectionStatus").textContent=
-   "Connection में समस्या है।";
  }
 }
 
 /* LOGOUT */
-
 document.getElementById("logout").addEventListener("click",async()=>{
-
- if(!db){
-  location.replace("login.html");
-  return;
- }
-
+ if(!db){location.replace("login.html");return;}
+ await logActivity("logout","Admin Panel Logout");
  const {error}=await db.auth.signOut();
-
- if(error){
-  notice("Logout Error: "+error.message);
-  return;
- }
-
+ if(error){notice(error.message);return;}
  location.replace("login.html");
 });
 
 /* ENQUIRIES */
-
 async function loadEnquiries(){
-
- const box=document.getElementById("enquiryList");
  showLoading("enquiryList");
-
  try{
-
-  const {data,error}=await db
-   .from("enquiries")
-   .select("*")
-   .order("id",{ascending:false});
-
+  const {data,error}=await db.from("enquiries").select("*").order("id",{ascending:false});
   if(error)throw error;
-
   document.getElementById("ec").textContent=data.length;
+  if(!data.length){document.getElementById("enquiryList").textContent="कोई Enquiry नहीं है।";return;}
 
-  if(!data.length){
-   box.textContent="अभी कोई Enquiry नहीं आई है।";
-   return;
-  }
-
-  box.innerHTML=data.map(x=>`
-
+  document.getElementById("enquiryList").innerHTML=data.map(x=>`
    <div class="item">
-
     <b>${escapeHTML(x.customer_name)}</b>
-
-    <p>
-     Phone: ${escapeHTML(x.phone)}<br>
-     Subject: ${escapeHTML(x.subject)}<br>
-     Message: ${escapeHTML(x.message)}
-    </p>
-
-    <p>Status: ${escapeHTML(x.status || "new")}</p>
-
-    <select aria-label="Enquiry Status">
+    <p>Phone: ${escapeHTML(x.phone)}<br>
+    Subject: ${escapeHTML(x.subject)}<br>
+    Message: ${escapeHTML(x.message)}</p>
+    <label>Status</label>
+    <select class="status-select">
      ${["new","contacted","resolved","closed"].map(s=>
-      `<option value="${s}" ${x.status===s?"selected":""}>${s}</option>`
-     ).join("")}
+      `<option value="${s}" ${x.status===s?"selected":""}>${s}</option>`).join("")}
     </select>
-
-    <button class="action"
-     type="button"
-     data-action="save-status"
-     data-table="enquiries"
-     data-id="${escapeHTML(x.id)}">
-     Save Status
-    </button>
-
-   </div>
-
-  `).join("");
-
- }catch(error){
-  showError("enquiryList",error);
- }
+    <button class="action" data-action="save-status" data-table="enquiries" data-id="${escapeHTML(x.id)}">Save Status</button>
+   </div>`).join("");
+ }catch(error){showError("enquiryList",error);}
 }
 
 /* APPOINTMENTS */
-
 async function loadAppointments(){
-
- const box=document.getElementById("appointmentList");
  showLoading("appointmentList");
-
  try{
-
-  const {data,error}=await db
-   .from("appointments")
-   .select("*")
-   .order("id",{ascending:false});
-
+  const {data,error}=await db.from("appointments").select("*").order("id",{ascending:false});
   if(error)throw error;
-
   document.getElementById("ac").textContent=data.length;
+  if(!data.length){document.getElementById("appointmentList").textContent="कोई Appointment Request नहीं है।";return;}
 
-  if(!data.length){
-   box.textContent="अभी कोई Appointment Request नहीं है।";
-   return;
-  }
-
-  box.innerHTML=data.map(x=>`
-
+  document.getElementById("appointmentList").innerHTML=data.map(x=>`
    <div class="item">
-
     <b>${escapeHTML(x.customer_name)}</b>
-
-    <p>
-     Phone: ${escapeHTML(x.phone)}<br>
-     Date: ${escapeHTML(x.appointment_date)}<br>
-     Time: ${escapeHTML(x.appointment_time)}<br>
-     Purpose: ${escapeHTML(x.purpose)}
-    </p>
-
-    <p>Status: ${escapeHTML(x.status || "pending")}</p>
-
-    <select aria-label="Appointment Status">
+    <p>Phone: ${escapeHTML(x.phone)}<br>
+    Date: ${escapeHTML(x.appointment_date)}<br>
+    Time: ${escapeHTML(x.appointment_time)}<br>
+    Purpose: ${escapeHTML(x.purpose)}</p>
+    <label>Appointment Status</label>
+    <select class="status-select">
      ${["pending","approved","rejected","completed"].map(s=>
-      `<option value="${s}" ${x.status===s?"selected":""}>${s}</option>`
-     ).join("")}
+      `<option value="${s}" ${x.status===s?"selected":""}>${s}</option>`).join("")}
     </select>
-
-    <button class="action"
-     type="button"
-     data-action="save-status"
-     data-table="appointments"
-     data-id="${escapeHTML(x.id)}">
-     Save Status
-    </button>
-
-   </div>
-
-  `).join("");
-
- }catch(error){
-  showError("appointmentList",error);
- }
+    <button class="action" data-action="save-status" data-table="appointments" data-id="${escapeHTML(x.id)}">Save Status</button>
+    <button class="action" data-action="whatsapp" data-phone="${escapeHTML(x.phone)}" data-name="${escapeHTML(x.customer_name)}" data-date="${escapeHTML(x.appointment_date)}" data-time="${escapeHTML(x.appointment_time)}">WhatsApp Message</button>
+   </div>`).join("");
+ }catch(error){showError("appointmentList",error);}
 }
 
-/* SAVE ENQUIRY / APPOINTMENT STATUS */
-
+/* STATUS UPDATE */
 async function saveStatus(button){
-
  const table=button.dataset.table;
  const id=button.dataset.id;
- const item=button.closest(".item");
- const status=item.querySelector("select").value;
+ if(!["enquiries","appointments"].includes(table))return;
 
- if(!["enquiries","appointments"].includes(table)){
-  notice("Invalid Table");
-  return;
- }
-
+ const status=button.closest(".item").querySelector("select").value;
  button.disabled=true;
  button.textContent="Saving...";
 
  try{
-
-  const {data,error}=await db
-   .from(table)
-   .update({status:status})
-   .eq("id",id)
-   .select("id")
-   .maybeSingle();
-
+  const {data,error}=await db.from(table).update({status}).eq("id",id).select("id").maybeSingle();
   if(error)throw error;
+  if(!data)throw new Error("Record Update नहीं हुआ।");
 
-  if(!data){
-   throw new Error("Record Update नहीं हुआ। Permission या Record जाँचें।");
-  }
-
-  notice("Status सफलतापूर्वक Update हो गया।",true);
+  await logActivity("status_updated",table+" status changed to "+status);
+  notice("Status Update हो गया।",true);
 
   if(table==="enquiries")await loadEnquiries();
-  if(table==="appointments")await loadAppointments();
-
+  else await loadAppointments();
  }catch(error){
   notice("Update Error: "+error.message);
   button.disabled=false;
@@ -612,309 +436,396 @@ async function saveStatus(button){
  }
 }
 
-/* SERVICES */
+/* WHATSAPP MESSAGE */
+function openWhatsApp(button){
+ let phone=String(button.dataset.phone||"").replace(/\D/g,"");
+ if(phone.startsWith("0"))phone=phone.slice(1);
+ if(phone.length===10)phone="91"+phone;
 
-async function loadServices(){
-
- const box=document.getElementById("serviceList");
- showLoading("serviceList");
-
- try{
-
-  const {data,error}=await db
-   .from("services")
-   .select("*")
-   .order("sort_order",{ascending:true});
-
-  if(error)throw error;
-
-  document.getElementById("sc").textContent=data.length;
-
-  if(!data.length){
-   box.textContent="अभी कोई Service नहीं जोड़ी गई है।";
-   return;
-  }
-
-  box.innerHTML=data.map(x=>`
-
-   <div class="item">
-
-    <b>${escapeHTML(x.title)}</b>
-
-    <p>${escapeHTML(x.description)}</p>
-
-    <p>Status: ${x.is_active?"Active":"Inactive"}</p>
-
-    <button class="action"
-     type="button"
-     data-action="toggle-service"
-     data-id="${escapeHTML(x.id)}"
-     data-active="${!x.is_active}">
-     ${x.is_active?"Deactivate":"Activate"}
-    </button>
-
-    <button class="action danger"
-     type="button"
-     data-action="delete-service"
-     data-id="${escapeHTML(x.id)}">
-     Delete
-    </button>
-
-   </div>
-
-  `).join("");
-
- }catch(error){
-  showError("serviceList",error);
- }
-}
-
-/* ADD SERVICE */
-
-async function addService(){
-
- const title=document.getElementById("serviceTitle").value.trim();
- const description=document.getElementById("serviceDescription").value.trim();
-
- if(!title){
-  notice("पहले Service का नाम लिखें।");
+ if(phone.length<10){
+  notice("ग्राहक का Phone Number सही नहीं है।");
   return;
  }
 
- try{
+ const item=button.closest(".item");
+ const status=item.querySelector("select")?.value||"pending";
+ const name=button.dataset.name||"Customer";
 
-  const {data,error}=await db
-   .from("services")
-   .insert({
-    title:title,
-    description:description,
-    is_active:true,
-    sort_order:0
-   })
-   .select("id")
-   .maybeSingle();
+ const messages={
+  pending:"आपकी Appointment Request प्राप्त हुई है। पुष्टि के लिए कार्यालय आपसे संपर्क करेगा।",
+  approved:"आपकी Appointment Request स्वीकार की गई है। कृपया समय और अन्य विवरण की पुष्टि के लिए कार्यालय से संपर्क करें।",
+  rejected:"आपकी Appointment Request इस समय स्वीकार नहीं की जा सकी। अधिक जानकारी के लिए कार्यालय से संपर्क करें।",
+  completed:"आपकी Appointment प्रक्रिया पूरी हो गई है। धन्यवाद।"
+ };
 
-  if(error)throw error;
+ const message="नमस्ते "+name+", Advocate Prashant Yadav के कार्यालय से संदेश:\n"+
+  messages[status]+"\nDate: "+(button.dataset.date||"")+
+  "\nTime: "+(button.dataset.time||"")+
+  "\nPhone: 9758432978";
 
-  if(!data)throw new Error("Service Save होने की पुष्टि नहीं मिली।");
-
-  document.getElementById("serviceTitle").value="";
-  document.getElementById("serviceDescription").value="";
-
-  notice("नई Service सफलतापूर्वक जोड़ दी गई।",true);
-
-  await loadServices();
-
- }catch(error){
-  notice("Service Add Error: "+error.message);
- }
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
 }
 
-/* ACTIVATE / DEACTIVATE SERVICE */
+/* SERVICES */
+async function loadServices(){
+ showLoading("serviceList");
+ try{
+  const {data,error}=await db.from("services").select("*").order("sort_order",{ascending:true});
+  if(error)throw error;
+  document.getElementById("sc").textContent=data.length;
+  if(!data.length){document.getElementById("serviceList").textContent="अभी कोई Service नहीं है।";return;}
+
+  document.getElementById("serviceList").innerHTML=data.map(x=>`
+   <div class="item">
+    <b>${escapeHTML(x.title)}</b>
+    <p>${escapeHTML(x.description)}</p>
+    <p>Status: ${x.is_active?"Active":"Inactive"}</p>
+    <button class="action" data-action="toggle-service" data-id="${escapeHTML(x.id)}" data-active="${!x.is_active}">${x.is_active?"Deactivate":"Activate"}</button>
+    <button class="action danger" data-action="delete-service" data-id="${escapeHTML(x.id)}">Delete</button>
+   </div>`).join("");
+ }catch(error){showError("serviceList",error);}
+}
+
+async function addService(){
+ const title=getValue("serviceTitle");
+ const description=getValue("serviceDescription");
+ if(!title){notice("Service का नाम लिखें।");return;}
+ try{
+  const {error}=await db.from("services").insert({title,description,is_active:true,sort_order:0});
+  if(error)throw error;
+  setValue("serviceTitle","");
+  setValue("serviceDescription","");
+  await logActivity("service_added",title);
+  notice("Service जोड़ दी गई।",true);
+  await loadServices();
+ }catch(error){notice("Service Error: "+error.message);}
+}
 
 async function toggleService(button){
-
- const id=button.dataset.id;
- const is_active=button.dataset.active==="true";
-
  try{
-
-  const {data,error}=await db
-   .from("services")
-   .update({is_active:is_active})
-   .eq("id",id)
-   .select("id")
-   .maybeSingle();
-
+  const {error}=await db.from("services").update({is_active:button.dataset.active==="true"}).eq("id",button.dataset.id);
   if(error)throw error;
-
-  if(!data)throw new Error("Service Update नहीं हुई।");
-
+  await logActivity("service_status_changed",button.dataset.id);
   notice("Service Status Update हो गया।",true);
-
   await loadServices();
-
- }catch(error){
-  notice("Service Update Error: "+error.message);
- }
+ }catch(error){notice(error.message);}
 }
 
-/* DELETE SERVICE */
-
 async function deleteService(button){
-
- const id=button.dataset.id;
-
- if(!confirm("क्या आप यह Service हटाना चाहते हैं?"))return;
-
+ if(!confirm("क्या आप यह Service Delete करना चाहते हैं?"))return;
  try{
-
-  const {data,error}=await db
-   .from("services")
-   .delete()
-   .eq("id",id)
-   .select("id")
-   .maybeSingle();
-
+  const {error}=await db.from("services").delete().eq("id",button.dataset.id);
   if(error)throw error;
-
-  if(!data)throw new Error("Service Delete नहीं हुई।");
-
-  notice("Service सफलतापूर्वक हटा दी गई।",true);
-
+  await logActivity("service_deleted",button.dataset.id);
+  notice("Service Delete हो गई।",true);
   await loadServices();
-
- }catch(error){
-  notice("Delete Error: "+error.message);
- }
+ }catch(error){notice(error.message);}
 }
 
 /* REVIEWS */
-
 async function loadReviews(){
-
- const box=document.getElementById("reviewList");
  showLoading("reviewList");
-
  try{
-
-  const {data,error}=await db
-   .from("reviews")
-   .select("*")
-   .order("id",{ascending:false});
-
+  const {data,error}=await db.from("reviews").select("*").order("id",{ascending:false});
   if(error)throw error;
+  document.getElementById("rc").textContent=data.filter(x=>x.is_published).length;
+  if(!data.length){document.getElementById("reviewList").textContent="अभी कोई Review नहीं है।";return;}
 
-  document.getElementById("rc").textContent=
-   data.filter(x=>x.is_published).length;
-
-  if(!data.length){
-   box.textContent="अभी कोई Review उपलब्ध नहीं है।";
-   return;
-  }
-
-  box.innerHTML=data.map(x=>`
-
+  document.getElementById("reviewList").innerHTML=data.map(x=>`
    <div class="item">
-
     <b>${escapeHTML(x.customer_name)}</b>
-
     <p>${escapeHTML(x.review_text)}</p>
-
     <p>Rating: ${escapeHTML(x.rating)} / 5</p>
-
     <p>${x.is_published?"Published":"Not Published"}</p>
-
-    <button class="action"
-     type="button"
-     data-action="toggle-review"
-     data-id="${escapeHTML(x.id)}"
-     data-published="${!x.is_published}">
-     ${x.is_published?"Unpublish":"Approve & Publish"}
-    </button>
-
-   </div>
-
-  `).join("");
-
- }catch(error){
-  showError("reviewList",error);
- }
+    <button class="action" data-action="toggle-review" data-id="${escapeHTML(x.id)}" data-published="${!x.is_published}">${x.is_published?"Unpublish":"Approve & Publish"}</button>
+   </div>`).join("");
+ }catch(error){showError("reviewList",error);}
 }
 
-/* PUBLISH / UNPUBLISH REVIEW */
-
 async function toggleReview(button){
+ try{
+  const {error}=await db.from("reviews").update({is_published:button.dataset.published==="true"}).eq("id",button.dataset.id);
+  if(error)throw error;
+  await logActivity("review_status_changed",button.dataset.id);
+  notice("Review Status Update हो गया।",true);
+  await loadReviews();
+ }catch(error){notice(error.message);}
+}
 
- const id=button.dataset.id;
- const is_published=button.dataset.published==="true";
+/* WEBSITE CONTENT EDITOR */
+const contentFields={
+ hero_title:"c_hero_title",
+ hero_subtitle:"c_hero_subtitle",
+ about_title:"c_about_title",
+ about_text:"c_about_text",
+ phone:"c_phone",
+ address:"c_address",
+ office_timing:"c_office_timing"
+};
+
+async function loadContent(){
+ try{
+  const {data,error}=await db.from("site_content").select("content_key,content_value");
+  if(error)throw error;
+  const values={};
+  data.forEach(row=>values[row.content_key]=row.content_value);
+  Object.entries(contentFields).forEach(([key,id])=>setValue(id,values[key]||""));
+ }catch(error){notice("Content Load Error: "+error.message);}
+}
+
+async function saveContent(){
+ try{
+  const rows=Object.entries(contentFields).map(([key,id])=>({
+   content_key:key,
+   content_value:getValue(id),
+   updated_at:new Date().toISOString()
+  }));
+
+  const {error}=await db.from("site_content").upsert(rows,{onConflict:"content_key"});
+  if(error)throw error;
+
+  await logActivity("website_content_updated","Website text/contact content updated");
+  notice("Website Content Database में Save हो गया।",true);
+ }catch(error){notice("Content Save Error: "+error.message);}
+}
+
+/* GALLERY */
+async function loadGallery(){
+ showLoading("galleryList");
+ try{
+  const {data,error}=await db.from("gallery").select("*").order("sort_order",{ascending:true});
+  if(error)throw error;
+  if(!data.length){document.getElementById("galleryList").textContent="अभी कोई Photo नहीं है।";return;}
+
+  document.getElementById("galleryList").innerHTML=data.map(x=>`
+   <div class="item">
+    <b>${escapeHTML(x.title)}</b>
+    <img class="gallery-photo" src="${escapeHTML(x.image_url)}" alt="${escapeHTML(x.title)}">
+    <p>Status: ${x.is_active?"Active":"Inactive"}</p>
+    <button class="action" data-action="gallery-toggle" data-id="${escapeHTML(x.id)}" data-active="${!x.is_active}">${x.is_active?"Deactivate":"Activate"}</button>
+    <button class="action danger" data-action="gallery-delete" data-id="${escapeHTML(x.id)}" data-url="${escapeHTML(x.image_url)}">Delete</button>
+   </div>`).join("");
+ }catch(error){showError("galleryList",error);}
+}
+
+async function uploadGallery(){
+ const title=getValue("galleryTitle");
+ const file=document.getElementById("galleryFile").files[0];
+
+ if(!title){notice("Photo का Title लिखें।");return;}
+ if(!file){notice("पहले Photo चुनें।");return;}
+ if(file.size>5*1024*1024){notice("Photo 5 MB से छोटी होनी चाहिए।");return;}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+  notice("केवल JPG, PNG या WebP फोटो Upload करें।");return;
+ }
 
  try{
+  const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+  const path=Date.now()+"-"+crypto.randomUUID()+"."+ext;
 
-  const {data,error}=await db
-   .from("reviews")
-   .update({is_published:is_published})
+  const {error:uploadError}=await db.storage.from("website-gallery").upload(path,file,{
+   contentType:file.type,
+   upsert:false
+  });
+  if(uploadError)throw uploadError;
+
+  const {data:urlData}=db.storage.from("website-gallery").getPublicUrl(path);
+  const image_url=urlData.publicUrl;
+
+  const {error:insertError}=await db.from("gallery").insert({
+   title,
+   image_url,
+   is_active:true,
+   sort_order:0
+  });
+
+  if(insertError){
+   await db.storage.from("website-gallery").remove([path]);
+   throw insertError;
+  }
+
+  setValue("galleryTitle","");
+  document.getElementById("galleryFile").value="";
+  await logActivity("gallery_uploaded",title);
+  notice("Photo Gallery में Upload हो गई।",true);
+  await loadGallery();
+ }catch(error){notice("Gallery Upload Error: "+error.message);}
+}
+
+async function toggleGallery(button){
+ try{
+  const {error}=await db.from("gallery").update({is_active:button.dataset.active==="true"}).eq("id",button.dataset.id);
+  if(error)throw error;
+  await logActivity("gallery_status_changed",button.dataset.id);
+  notice("Gallery Status Update हो गया।",true);
+  await loadGallery();
+ }catch(error){notice(error.message);}
+}
+
+async function deleteGallery(button){
+ if(!confirm("क्या आप यह Photo Delete करना चाहते हैं?"))return;
+ try{
+  const {error}=await db.from("gallery").delete().eq("id",button.dataset.id);
+  if(error)throw error;
+
+  const marker="/storage/v1/object/public/website-gallery/";
+  const url=button.dataset.url||"";
+  if(url.includes(marker)){
+   const path=decodeURIComponent(url.split(marker)[1].split("?")[0]);
+   const {error:storageError}=await db.storage.from("website-gallery").remove([path]);
+   if(storageError)console.warn("Storage file delete error:",storageError.message);
+  }
+
+  await logActivity("gallery_deleted",button.dataset.id);
+  notice("Gallery Record Delete हो गया।",true);
+  await loadGallery();
+ }catch(error){notice("Delete Error: "+error.message);}
+}
+
+/* STAFF MANAGEMENT */
+async function loadStaff(){
+ showLoading("staffList");
+ try{
+  const {data,error}=await db.from("profiles")
+   .select("id,full_name,role,is_active,created_at")
+   .order("created_at",{ascending:true});
+  if(error)throw error;
+
+  if(!data.length){document.getElementById("staffList").textContent="कोई Profile नहीं मिली।";return;}
+
+  document.getElementById("staffList").innerHTML=data.map(x=>`
+   <div class="item">
+    <b>${escapeHTML(x.full_name||"Unnamed User")}</b>
+    <p class="small">User ID: ${escapeHTML(x.id)}</p>
+    <p>Role: ${escapeHTML(x.role)} | ${x.is_active?"Active":"Inactive"}</p>
+    ${x.id===currentUserId?
+     '<p class="muted">यह आपका अपना Admin Account है। सुरक्षा के लिए यहाँ से अपना Role/Status नहीं बदला जा सकता।</p>':
+     `<label>Role</label>
+      <select id="role-${escapeHTML(x.id)}">
+       <option value="staff" ${x.role==="staff"?"selected":""}>Staff</option>
+       <option value="admin" ${x.role==="admin"?"selected":""}>Admin</option>
+      </select>
+      <label>Account Status</label>
+      <select id="active-${escapeHTML(x.id)}">
+       <option value="true" ${x.is_active?"selected":""}>Active</option>
+       <option value="false" ${!x.is_active?"selected":""}>Inactive</option>
+      </select>
+      <button class="action" data-action="save-staff" data-id="${escapeHTML(x.id)}">Save Staff Changes</button>`
+    }
+   </div>`).join("");
+ }catch(error){showError("staffList",error);}
+}
+
+async function saveStaff(button){
+ const id=button.dataset.id;
+ const role=document.getElementById("role-"+id).value;
+ const is_active=document.getElementById("active-"+id).value==="true";
+
+ if(!["admin","staff"].includes(role)){notice("Invalid Role");return;}
+
+ try{
+  const {data,error}=await db.from("profiles")
+   .update({role,is_active})
    .eq("id",id)
    .select("id")
    .maybeSingle();
-
   if(error)throw error;
+  if(!data)throw new Error("Profile Update नहीं हुआ।");
 
-  if(!data)throw new Error("Review Update नहीं हुआ।");
-
-  notice("Review Status Update हो गया।",true);
-
-  await loadReviews();
-
- }catch(error){
-  notice("Review Update Error: "+error.message);
- }
+  await logActivity("staff_updated","Staff "+id+" role="+role+" active="+is_active);
+  notice("Staff Profile Update हो गया।",true);
+  await loadStaff();
+ }catch(error){notice("Staff Update Error: "+error.message);}
 }
 
-/* BUTTON EVENT HANDLER */
-
-document.addEventListener("click",async(event)=>{
-
- const button=event.target.closest("button[data-action]");
-
- if(!button || !isAdmin)return;
-
- const action=button.dataset.action;
-
- if(action==="refresh"){
-  await refreshAll();
+/* ANALYTICS */
+async function getCount(table,filters){
+ let query=db.from(table).select("*",{count:"exact",head:true});
+ if(filters){
+  Object.entries(filters).forEach(([key,value])=>query=query.eq(key,value));
  }
+ const {count,error}=await query;
+ if(error)throw error;
+ return count||0;
+}
 
- if(action==="add-service"){
-  await addService();
- }
-
- if(action==="save-status"){
-  await saveStatus(button);
- }
-
- if(action==="toggle-service"){
-  await toggleService(button);
- }
-
- if(action==="delete-service"){
-  await deleteService(button);
- }
-
- if(action==="toggle-review"){
-  await toggleReview(button);
- }
-
-});
-
-/* REFRESH ALL DATA */
-
-async function refreshAll(){
-
- if(!db || !isAdmin || loadingData)return;
-
- loadingData=true;
-
+async function loadAnalytics(){
+ if(!isAdmin)return;
  try{
-
-  await Promise.all([
-   loadEnquiries(),
-   loadAppointments(),
-   loadServices(),
-   loadReviews()
+  const [enquiries,appointments,services,reviews,gallery,activities]=await Promise.all([
+   getCount("enquiries"),
+   getCount("appointments"),
+   getCount("services"),
+   getCount("reviews"),
+   getCount("gallery"),
+   getCount("activity_logs")
   ]);
 
- }finally{
-  loadingData=false;
+  document.getElementById("anEnquiries").textContent=enquiries;
+  document.getElementById("anAppointments").textContent=appointments;
+  document.getElementById("anServices").textContent=services;
+  document.getElementById("anReviews").textContent=reviews;
+  document.getElementById("anGallery").textContent=gallery;
+  document.getElementById("anActivities").textContent=activities;
+
+  const {data,error}=await db.from("activity_logs")
+   .select("id,user_id,action,details,created_at")
+   .order("created_at",{ascending:false})
+   .limit(30);
+  if(error)throw error;
+
+  document.getElementById("activityList").innerHTML=data.length?data.map(x=>`
+   <div class="item">
+    <b>${escapeHTML(x.action)}</b>
+    <p>${escapeHTML(x.details)}</p>
+    <p class="small">User: ${escapeHTML(x.user_id)}<br>${escapeHTML(x.created_at)}</p>
+   </div>`).join(""):"अभी कोई Activity Log नहीं है।";
+ }catch(error){
+  notice("Analytics Error: "+error.message);
  }
 }
 
-/* START APPLICATION */
+/* REFRESH */
+async function refreshAll(){
+ if(!isAuthorized)return;
+ await Promise.all([
+  loadEnquiries(),
+  loadAppointments()
+ ]);
+ if(isAdmin){
+  await Promise.all([
+   loadServices(),
+   loadReviews(),
+   loadAnalytics()
+  ]);
+ }
+}
 
+/* BUTTON HANDLER */
+document.addEventListener("click",async event=>{
+ const button=event.target.closest("button[data-action]");
+ if(!button||!isAuthorized)return;
+
+ const action=button.dataset.action;
+ if(action==="refresh")await refreshAll();
+ if(action==="save-status")await saveStatus(button);
+ if(action==="add-service")await addService();
+ if(action==="toggle-service")await toggleService(button);
+ if(action==="delete-service")await deleteService(button);
+ if(action==="toggle-review")await toggleReview(button);
+ if(action==="save-content")await saveContent();
+ if(action==="load-content")await loadContent();
+ if(action==="upload-gallery")await uploadGallery();
+ if(action==="gallery-toggle")await toggleGallery(button);
+ if(action==="gallery-delete")await deleteGallery(button);
+ if(action==="save-staff")await saveStaff(button);
+ if(action==="load-analytics")await loadAnalytics();
+ if(action==="whatsapp")openWhatsApp(button);
+});
+
+/* START */
 openTab("home");
 start();
-
 </script>
-
 </body>
 </html>
