@@ -1,900 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09111f">
-  <title>Advocate Prashant Yadav | Legal Services in Etah</title>
-  <meta name="description" content="Advocate Prashant Yadav, Etah. Contact for legal consultation and appointment requests.">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09111f">
+<title>Advocate Prashant Yadav | Legal Services in Etah</title>
+<meta name="description" content="Advocate Prashant Yadav, Etah. Contact for legal consultation and appointment requests.">
 
-  <style>
-    :root {
-      --bg: #09111f;
-      --panel: #101d30;
-      --panel2: #14243a;
-      --gold: #d8b46a;
-      --gold2: #f4dda5;
-      --text: #f5f2eb;
-      --muted: #aeb9c9;
-      --line: rgba(216,180,106,.25);
-      --shadow: 0 20px 55px rgba(0,0,0,.35);
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea, select { font: inherit; }
-    button { cursor: pointer; }
+<style>
+:root{
+--bg:#09111f;--panel:#101d30;--panel2:#14243a;
+--gold:#d8b46a;--gold2:#f4dda5;--text:#f5f2eb;
+--muted:#aeb9c9;--line:rgba(216,180,106,.25);
+--shadow:0 20px 55px rgba(0,0,0,.35)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+.gold{color:var(--gold2)}
+header{position:sticky;top:0;z-index:50;background:rgba(7,15,28,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:700;color:var(--gold2);line-height:1.1}
+.brand small{display:block;font-family:Inter,sans-serif;font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{color:var(--muted);font-size:13px;transition:.25s}
+.nav-links a:hover{color:var(--gold2)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:linear-gradient(135deg,#f1d99d,#bd9146);color:#111827;padding:12px 20px;border-radius:5px;font-weight:800;font-size:13px;transition:.25s}
+.btn:hover,.nav-cta:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(216,180,106,.2)}
+.btn-outline{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.menu-btn{display:none;background:transparent;color:var(--gold2);border:1px solid var(--line);border-radius:5px;padding:8px 12px;font-size:20px}
+.hero{min-height:690px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 45%,rgba(183,139,65,.17),transparent 32%),linear-gradient(110deg,#08111f 0%,#10213a 55%,#09111f 100%)}
+.hero:before{content:"";position:absolute;width:430px;height:430px;border:1px solid rgba(216,180,106,.16);border-radius:50%;right:8%;top:15%;box-shadow:0 0 0 35px rgba(216,180,106,.025),0 0 0 75px rgba(216,180,106,.02);animation:rotate 28s linear infinite}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px;position:relative;z-index:2;padding:85px 0}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:4px;font-size:11px;font-weight:800;margin-bottom:22px}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(48px,7vw,82px);line-height:.98;font-weight:600;margin-bottom:25px;text-shadow:0 8px 25px rgba(0,0,0,.35)}
+.hero-copy{max-width:570px;color:var(--muted);font-size:15px;margin-bottom:32px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+.hero-card{position:relative;min-height:430px;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.legal-emblem{width:min(330px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(216,180,106,.65);background:radial-gradient(circle,#1b304b,#0b1525 68%);display:grid;place-items:center;box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 0 45px rgba(216,180,106,.1);animation:float 5s ease-in-out infinite}
+.legal-emblem span{font-family:"Cormorant Garamond",serif;font-size:125px;color:var(--gold2);text-shadow:0 12px 20px rgba(0,0,0,.5)}
+@keyframes float{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(7deg)}50%{transform:translateY(-16px) rotateY(8deg) rotateX(-3deg)}}
+.hero-stamp{position:absolute;bottom:30px;right:0;padding:16px 20px;background:rgba(16,29,48,.95);border:1px solid var(--line);color:var(--gold2);font-size:12px;letter-spacing:2px;box-shadow:var(--shadow)}
+section{padding:95px 0}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-heading .eyebrow{margin-bottom:12px}
+h2{font-family:"Cormorant Garamond",serif;font-size:clamp(36px,5vw,54px);line-height:1.1;font-weight:600}
+.section-heading p{color:var(--muted);max-width:650px;margin:15px auto 0;font-size:14px}
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:55px;align-items:center}
+.about-visual{min-height:340px;border:1px solid var(--line);background:linear-gradient(145deg,#1a304b,#0c1728);display:grid;place-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.about-visual:after{content:"JUSTICE";position:absolute;font-family:"Cormorant Garamond",serif;font-size:65px;letter-spacing:8px;color:rgba(216,180,106,.08);transform:rotate(-25deg)}
+.about-visual span{font-size:100px;color:var(--gold2);z-index:1}
+.about-copy p{color:var(--muted);margin:18px 0;font-size:14px}
+.feature-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.feature{border:1px solid var(--line);padding:13px;background:rgba(255,255,255,.025);color:var(--gold2);font-size:13px}
+.services-section,.contact-section{background:#0c1728}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.service-card{padding:28px 23px;min-height:210px;background:linear-gradient(145deg,#14243a,#0c1728);border:1px solid var(--line);transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.service-card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:var(--shadow)}
+.service-icon{font-size:28px;margin-bottom:18px}
+.service-card h3{font-family:"Cormorant Garamond",serif;color:var(--gold2);font-size:25px;margin-bottom:10px}
+.service-card p{color:var(--muted);font-size:13px}
+.status-line{text-align:center;color:var(--muted);font-size:12px;margin-top:22px}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.process-card{border-left:2px solid var(--gold);background:var(--panel);padding:23px}
+.process-card strong{color:var(--gold2);display:block;font-family:"Cormorant Garamond",serif;font-size:27px;margin-bottom:8px}
+.process-card p{color:var(--muted);font-size:13px}
+.contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:start}
+.contact-info,.form-card{background:var(--panel);border:1px solid var(--line);padding:30px;box-shadow:var(--shadow)}
+.contact-info h3,.form-card h3{font-family:"Cormorant Garamond",serif;font-size:30px;color:var(--gold2);margin-bottom:20px}
+.contact-item{padding:14px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;white-space:pre-line}
+.contact-item strong{color:var(--text);display:block;margin-bottom:4px}
+.contact-info .btn{margin-top:20px;margin-right:8px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:12px;color:var(--gold2);margin-bottom:7px}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:13px;color:var(--text);background:#091321;border:1px solid var(--line);border-radius:3px;outline:none;font-size:13px}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold)}
+.form-group textarea{min-height:115px;resize:vertical}
+.form-group select option{background:#091321}
+.privacy-note{color:var(--muted);font-size:11px;margin:10px 0 16px}
+.form-message{margin-top:14px;font-size:13px;min-height:22px}
+.form-message.success{color:#7fe0a3}
+.form-message.error{color:#ff9a9a}
 
-    .container { width: min(1160px, 90%); margin: auto; }
-    .gold { color: var(--gold2); }
+/* GALLERY */
+.gallery-section{background:#09111f}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel);cursor:pointer;aspect-ratio:4/3}
+.gallery-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.gallery-card:hover img{transform:scale(1.08)}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-size:13px;color:white}
+.gallery-empty{color:var(--muted);text-align:center;padding:30px;border:1px solid var(--line)}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:25px}
+.lightbox.open{display:flex}
+.lightbox img{max-width:95%;max-height:85vh;object-fit:contain}
+.lightbox-close{position:absolute;right:20px;top:15px;font-size:35px;color:white;background:none;border:0}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(7,15,28,.92);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-    .brand {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 27px;
-      font-weight: 700;
-      color: var(--gold2);
-      line-height: 1.1;
-    }
-    .brand small {
-      display: block;
-      font-family: Inter, sans-serif;
-      font-size: 9px;
-      letter-spacing: 3px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-    .nav-links { display: flex; gap: 25px; align-items: center; }
-    .nav-links a {
-      color: var(--muted);
-      font-size: 13px;
-      transition: .25s;
-    }
-    .nav-links a:hover { color: var(--gold2); }
-    .nav-cta, .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg,#f1d99d,#bd9146);
-      color: #111827;
-      padding: 12px 20px;
-      border-radius: 5px;
-      font-weight: 800;
-      font-size: 13px;
-      transition: .25s;
-    }
-    .btn:hover, .nav-cta:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(216,180,106,.2);
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--gold2);
-      border: 1px solid var(--gold);
-    }
-    .menu-btn {
-      display: none;
-      background: transparent;
-      color: var(--gold2);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-      padding: 8px 12px;
-      font-size: 20px;
-    }
+footer{padding:30px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px}
+footer strong{color:var(--gold2)}
+.floating-actions{position:fixed;right:17px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:10px}
+.float-btn{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:#d5b36f;color:#111827;font-size:20px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.float-btn.whatsapp{background:#20c66b;color:white}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-    .hero {
-      min-height: 690px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 80% 45%,rgba(183,139,65,.17),transparent 32%),
-        linear-gradient(110deg,#08111f 0%,#10213a 55%,#09111f 100%);
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 430px;
-      height: 430px;
-      border: 1px solid rgba(216,180,106,.16);
-      border-radius: 50%;
-      right: 8%;
-      top: 15%;
-      box-shadow: 0 0 0 35px rgba(216,180,106,.025),
-                  0 0 0 75px rgba(216,180,106,.02);
-      animation: rotate 28s linear infinite;
-    }
-    @keyframes rotate { to { transform: rotate(360deg); } }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr .85fr;
-      align-items: center;
-      gap: 50px;
-      position: relative;
-      z-index: 2;
-      padding: 85px 0;
-    }
-    .eyebrow {
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-bottom: 22px;
-    }
-    h1 {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(48px,7vw,82px);
-      line-height: .98;
-      font-weight: 600;
-      margin-bottom: 25px;
-      text-shadow: 0 8px 25px rgba(0,0,0,.35);
-    }
-    .hero-copy {
-      max-width: 570px;
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 32px;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
-    .hero-card {
-      position: relative;
-      min-height: 430px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1000px;
-    }
-    .legal-emblem {
-      width: min(330px,80vw);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      border: 1px solid rgba(216,180,106,.65);
-      background: radial-gradient(circle,#1b304b,#0b1525 68%);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 30px 80px rgba(0,0,0,.4), inset 0 0 45px rgba(216,180,106,.1);
-      transform: rotateY(-12deg) rotateX(7deg);
-      animation: float 5s ease-in-out infinite;
-    }
-    .legal-emblem span {
-      font-family: "Cormorant Garamond",serif;
-      font-size: 125px;
-      color: var(--gold2);
-      text-shadow: 0 12px 20px rgba(0,0,0,.5);
-    }
-    @keyframes float {
-      0%,100% { transform: translateY(0) rotateY(-12deg) rotateX(7deg); }
-      50% { transform: translateY(-16px) rotateY(8deg) rotateX(-3deg); }
-    }
-    .hero-stamp {
-      position: absolute;
-      bottom: 30px;
-      right: 0;
-      padding: 16px 20px;
-      background: rgba(16,29,48,.95);
-      border: 1px solid var(--line);
-      color: var(--gold2);
-      font-size: 12px;
-      letter-spacing: 2px;
-      box-shadow: var(--shadow);
-    }
-
-    section { padding: 95px 0; }
-    .section-heading { text-align: center; margin-bottom: 48px; }
-    .section-heading .eyebrow { margin-bottom: 12px; }
-    h2 {
-      font-family: "Cormorant Garamond",serif;
-      font-size: clamp(36px,5vw,54px);
-      line-height: 1.1;
-      font-weight: 600;
-    }
-    .section-heading p {
-      color: var(--muted);
-      max-width: 650px;
-      margin: 15px auto 0;
-      font-size: 14px;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 55px;
-      align-items: center;
-    }
-    .about-visual {
-      min-height: 340px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg,#1a304b,#0c1728);
-      display: grid;
-      place-items: center;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-    .about-visual::after {
-      content: "JUSTICE";
-      position: absolute;
-      font-family: "Cormorant Garamond",serif;
-      font-size: 65px;
-      letter-spacing: 8px;
-      color: rgba(216,180,106,.08);
-      transform: rotate(-25deg);
-    }
-    .about-visual span {
-      font-size: 100px;
-      color: var(--gold2);
-      z-index: 1;
-    }
-    .about-copy p { color: var(--muted); margin: 18px 0; font-size: 14px; }
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 25px;
-    }
-    .feature {
-      border: 1px solid var(--line);
-      padding: 13px;
-      background: rgba(255,255,255,.025);
-      color: var(--gold2);
-      font-size: 13px;
-    }
-
-    .services-section { background: #0c1728; }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 20px;
-    }
-    .service-card {
-      padding: 28px 23px;
-      min-height: 210px;
-      background: linear-gradient(145deg,#14243a,#0c1728);
-      border: 1px solid var(--line);
-      transition: .3s;
-      box-shadow: 0 10px 30px rgba(0,0,0,.12);
-    }
-    .service-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--gold);
-      box-shadow: var(--shadow);
-    }
-    .service-icon { font-size: 28px; margin-bottom: 18px; }
-    .service-card h3 {
-      font-family: "Cormorant Garamond",serif;
-      color: var(--gold2);
-      font-size: 25px;
-      margin-bottom: 10px;
-    }
-    .service-card p { color: var(--muted); font-size: 13px; }
-    .status-line {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 22px;
-    }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 18px;
-    }
-    .process-card {
-      border-left: 2px solid var(--gold);
-      background: var(--panel);
-      padding: 23px;
-    }
-    .process-card strong {
-      color: var(--gold2);
-      display: block;
-      font-family: "Cormorant Garamond",serif;
-      font-size: 27px;
-      margin-bottom: 8px;
-    }
-    .process-card p { color: var(--muted); font-size: 13px; }
-
-    .contact-section { background: #0c1728; }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: .85fr 1.15fr;
-      gap: 35px;
-      align-items: start;
-    }
-    .contact-info, .form-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      padding: 30px;
-      box-shadow: var(--shadow);
-    }
-    .contact-info h3, .form-card h3 {
-      font-family: "Cormorant Garamond",serif;
-      font-size: 30px;
-      color: var(--gold2);
-      margin-bottom: 20px;
-    }
-    .contact-item {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .contact-item strong { color: var(--text); display: block; margin-bottom: 4px; }
-    .contact-info .btn { margin-top: 20px; margin-right: 8px; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--gold2);
-      margin-bottom: 7px;
-    }
-    .form-group input, .form-group textarea, .form-group select {
-      width: 100%;
-      padding: 13px;
-      color: var(--text);
-      background: #091321;
-      border: 1px solid var(--line);
-      border-radius: 3px;
-      outline: none;
-      font-size: 13px;
-    }
-    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-      border-color: var(--gold);
-    }
-    .form-group textarea { min-height: 115px; resize: vertical; }
-    .form-group select option { background: #091321; }
-    .privacy-note { color: var(--muted); font-size: 11px; margin: 10px 0 16px; }
-    .form-message { margin-top: 14px; font-size: 13px; min-height: 22px; }
-    .form-message.success { color: #7fe0a3; }
-    .form-message.error { color: #ff9a9a; }
-
-    footer {
-      padding: 30px 0;
-      border-top: 1px solid var(--line);
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    footer strong { color: var(--gold2); }
-
-    .floating-actions {
-      position: fixed;
-      right: 17px;
-      bottom: 18px;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .float-btn {
-      width: 49px;
-      height: 49px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: #d5b36f;
-      color: #111827;
-      font-size: 20px;
-      box-shadow: 0 8px 22px rgba(0,0,0,.35);
-    }
-    .float-btn.whatsapp { background: #20c66b; color: white; }
-
-    .reveal { opacity: 0; transform: translateY(25px); transition: .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    @media(max-width:850px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        right: 0;
-        background: #091321;
-        padding: 20px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        border-bottom: 1px solid var(--line);
-      }
-      .nav-links.open { display: flex; }
-      .menu-btn { display: block; }
-      .nav-cta { display: none; }
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-copy { margin-left: auto; margin-right: auto; }
-      .hero-actions { justify-content: center; }
-      .hero-card { min-height: 300px; }
-      .hero-stamp { right: 8%; }
-      .about-grid, .contact-grid { grid-template-columns: 1fr; }
-      .services-grid { grid-template-columns: repeat(2,1fr); }
-      .process-grid { grid-template-columns: 1fr; }
-    }
-    @media(max-width:520px) {
-      section { padding: 70px 0; }
-      .services-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; gap: 0; }
-      .contact-info, .form-card { padding: 22px; }
-      .brand { font-size: 23px; }
-      .hero { min-height: auto; }
-      .hero-grid { padding: 75px 0; }
-      .hero-card { min-height: 260px; }
-      .legal-emblem { width: 235px; }
-      .legal-emblem span { font-size: 95px; }
-      .feature-list { grid-template-columns: 1fr; }
-    }
-  </style>
+@media(max-width:850px){
+.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:#091321;padding:20px 5%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+.nav-links.open{display:flex}
+.menu-btn{display:block}.nav-cta{display:none}
+.hero-grid{grid-template-columns:1fr;text-align:center}
+.hero-copy{margin-left:auto;margin-right:auto}
+.hero-actions{justify-content:center}
+.hero-card{min-height:300px}
+.hero-stamp{right:8%}
+.about-grid,.contact-grid{grid-template-columns:1fr}
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.process-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+section{padding:70px 0}
+.services-grid,.gallery-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr;gap:0}
+.contact-info,.form-card{padding:22px}
+.brand{font-size:23px}
+.hero{min-height:auto}
+.hero-grid{padding:75px 0}
+.hero-card{min-height:260px}
+.legal-emblem{width:235px}
+.legal-emblem span{font-size:95px}
+.feature-list{grid-template-columns:1fr}
+}
+</style>
 </head>
 
 <body>
 <header>
-  <div class="container nav">
-    <a class="brand" href="#home">
-      PRASHANT YADAV
-      <small>ADVOCATE · ETAH</small>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Practice Areas</a>
-      <a href="#process">How It Works</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <a class="nav-cta" href="#contact">Request Consultation</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-  </div>
+<div class="container nav">
+<a class="brand" href="#home">PRASHANT YADAV<small>ADVOCATE · ETAH</small></a>
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a><a href="#about">About</a>
+<a href="#services">Practice Areas</a><a href="#gallery">Gallery</a>
+<a href="#process">How It Works</a><a href="#contact">Contact</a>
+</nav>
+<a class="nav-cta" href="#contact">Request Consultation</a>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+</div>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Legal Guidance · Etah, Uttar Pradesh</div>
-        <h1>Justice Begins<br>With The <span class="gold">Right</span><br>Guidance.</h1>
-        <p class="hero-copy">
-          Seeking legal guidance? Contact Advocate Prashant Yadav
-          in Etah to discuss your legal concern and request a consultation.
-        </p>
-        <div class="hero-actions">
-          <a class="btn" href="#contact">Request an Appointment</a>
-          <a class="btn btn-outline" href="tel:+919758432978">Call Advocate</a>
-        </div>
-      </div>
+<section class="hero" id="home">
+<div class="container hero-grid">
+<div>
+<div class="eyebrow" id="heroEyebrow">Legal Guidance · Etah, Uttar Pradesh</div>
+<h1 id="heroTitle">Justice Begins<br>With The <span class="gold">Right</span><br>Guidance.</h1>
+<p class="hero-copy" id="heroSubtitle">Seeking legal guidance? Contact Advocate Prashant Yadav in Etah to discuss your legal concern and request a consultation.</p>
+<div class="hero-actions">
+<a class="btn" href="#contact">Request an Appointment</a>
+<a class="btn btn-outline phone-link" href="tel:+919758432978">Call Advocate</a>
+</div>
+</div>
+<div class="hero-card">
+<div class="legal-emblem"><span>⚖</span></div>
+<div class="hero-stamp">LEGAL CONSULTATION · ETAH</div>
+</div>
+</div>
+</section>
 
-      <div class="hero-card">
-        <div class="legal-emblem"><span>⚖</span></div>
-        <div class="hero-stamp">LEGAL CONSULTATION · ETAH</div>
-      </div>
-    </div>
-  </section>
+<section id="about">
+<div class="container about-grid">
+<div class="about-visual reveal"><span>⚖</span></div>
+<div class="about-copy reveal">
+<div class="eyebrow">About The Practice</div>
+<h2 id="aboutTitle">Clear Guidance.<br><span class="gold">Responsible Representation.</span></h2>
+<p id="aboutText">Advocate Prashant Yadav is based in Etah, Uttar Pradesh. Use this website to explore the listed areas of legal assistance and send a request for an initial discussion.</p>
+<p>Every legal matter depends on its facts, documents and applicable law. The appropriate course of action can be discussed after reviewing the relevant details directly with the advocate.</p>
+<div class="feature-list">
+<div class="feature">✦ Client Communication</div><div class="feature">✦ Matter-Based Guidance</div>
+<div class="feature">✦ Consultation Requests</div><div class="feature">✦ Etah, Uttar Pradesh</div>
+</div>
+</div>
+</div>
+</section>
 
-  <section id="about">
-    <div class="container about-grid">
-      <div class="about-visual reveal"><span>⚖</span></div>
-      <div class="about-copy reveal">
-        <div class="eyebrow">About The Practice</div>
-        <h2>Clear Guidance.<br><span class="gold">Responsible Representation.</span></h2>
-        <p>
-          Advocate Prashant Yadav is based in Etah, Uttar Pradesh.
-          Use this website to explore the listed areas of legal assistance
-          and send a request for an initial discussion.
-        </p>
-        <p>
-          Every legal matter depends on its facts, documents and applicable law.
-          The appropriate course of action can be discussed after reviewing
-          the relevant details directly with the advocate.
-        </p>
-        <div class="feature-list">
-          <div class="feature">✦ Client Communication</div>
-          <div class="feature">✦ Matter-Based Guidance</div>
-          <div class="feature">✦ Consultation Requests</div>
-          <div class="feature">✦ Etah, Uttar Pradesh</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="services-section" id="services">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Areas of Assistance</div>
+<h2>Legal <span class="gold">Practice Areas</span></h2>
+<p>The following are general categories. Availability and suitability for a particular matter should be confirmed directly with the advocate.</p>
+</div>
+<div class="services-grid" id="servicesGrid">
+<article class="service-card"><div class="service-icon">⚖️</div><h3>Civil Law</h3><p>General civil disputes and related legal proceedings.</p></article>
+<article class="service-card"><div class="service-icon">🏛️</div><h3>Criminal Law</h3><p>Legal assistance relating to criminal proceedings.</p></article>
+<article class="service-card"><div class="service-icon">👨‍👩‍👧</div><h3>Family Matters</h3><p>Family and matrimonial legal concerns.</p></article>
+<article class="service-card"><div class="service-icon">🏠</div><h3>Property Disputes</h3><p>Property-related disputes and documentation concerns.</p></article>
+<article class="service-card"><div class="service-icon">📜</div><h3>Legal Drafting</h3><p>Drafting-related requests and document assistance.</p></article>
+<article class="service-card"><div class="service-icon">🤝</div><h3>Legal Consultation</h3><p>Request a discussion about your legal concern.</p></article>
+</div>
+<div class="status-line" id="servicesStatus">Showing general practice-area information.</div>
+</div>
+</section>
 
-  <section class="services-section" id="services">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Areas of Assistance</div>
-        <h2>Legal <span class="gold">Practice Areas</span></h2>
-        <p>
-          The following are general categories. Availability and suitability
-          for a particular matter should be confirmed directly with the advocate.
-        </p>
-      </div>
+<section class="gallery-section" id="gallery">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Photos & Updates</div>
+<h2>Our <span class="gold">Gallery</span></h2>
+<p>Images shared by the office.</p>
+</div>
+<div class="gallery-grid" id="galleryGrid">
+<div class="gallery-empty">Gallery images will appear here when added by the administrator.</div>
+</div>
+</div>
+</section>
 
-      <div class="services-grid" id="servicesGrid">
-        <article class="service-card">
-          <div class="service-icon">⚖️</div>
-          <h3>Civil Law</h3>
-          <p>General civil disputes and related legal proceedings.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🏛️</div>
-          <h3>Criminal Law</h3>
-          <p>Legal assistance relating to criminal proceedings.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">👨‍👩‍👧</div>
-          <h3>Family Matters</h3>
-          <p>Family and matrimonial legal concerns.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🏠</div>
-          <h3>Property Disputes</h3>
-          <p>Property-related disputes and documentation concerns.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">📜</div>
-          <h3>Legal Drafting</h3>
-          <p>Drafting-related requests and document assistance.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">🤝</div>
-          <h3>Legal Consultation</h3>
-          <p>Request a discussion about your legal concern.</p>
-        </article>
-      </div>
-      <div class="status-line" id="servicesStatus">Showing general practice-area information.</div>
-    </div>
-  </section>
+<section id="process">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Getting Started</div>
+<h2>How It <span class="gold">Works</span></h2>
+<p>A simple way to request a consultation.</p>
+</div>
+<div class="process-grid">
+<div class="process-card reveal"><strong>01 · Send Request</strong><p>Share your name, contact number and a brief description of your enquiry.</p></div>
+<div class="process-card reveal"><strong>02 · Discussion</strong><p>The advocate can review the request and contact you if appropriate.</p></div>
+<div class="process-card reveal"><strong>03 · Next Steps</strong><p>Any appointment or further action must be confirmed directly.</p></div>
+</div>
+</div>
+</section>
 
-  <section id="process">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Getting Started</div>
-        <h2>How It <span class="gold">Works</span></h2>
-        <p>A simple way to request a consultation.</p>
-      </div>
-      <div class="process-grid">
-        <div class="process-card reveal">
-          <strong>01 · Send Request</strong>
-          <p>Share your name, contact number and a brief description of your enquiry.</p>
-        </div>
-        <div class="process-card reveal">
-          <strong>02 · Discussion</strong>
-          <p>The advocate can review the request and contact you if appropriate.</p>
-        </div>
-        <div class="process-card reveal">
-          <strong>03 · Next Steps</strong>
-          <p>Any appointment or further action must be confirmed directly.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="contact-section" id="contact">
+<div class="container">
+<div class="section-heading">
+<div class="eyebrow">Contact & Consultation</div>
+<h2>Discuss Your <span class="gold">Legal Concern</span></h2>
+<p>Send a request or contact the office directly.</p>
+</div>
+<div class="contact-grid">
+<div class="contact-info">
+<h3>Contact Details</h3>
+<div class="contact-item"><strong>Advocate</strong>Prashant Yadav</div>
+<div class="contact-item"><strong>Phone</strong><span id="phoneText">+91 97584 32978</span></div>
+<div class="contact-item"><strong>Office Address</strong><span id="addressText">In front of Collectorate Bar Association, New Building, Police Line, Etah, Uttar Pradesh – 207001</span></div>
+<div class="contact-item"><strong>Consultation</strong><span id="timingText">Appointment requests are subject to confirmation.</span></div>
+<a class="btn phone-link" href="tel:+919758432978">Call Now</a>
+<a class="btn btn-outline whatsapp-link" target="_blank" rel="noopener" href="https://wa.me/9191758432978">WhatsApp</a>
+</div>
 
-  <section class="contact-section" id="contact">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Contact & Consultation</div>
-        <h2>Discuss Your <span class="gold">Legal Concern</span></h2>
-        <p>Send a request or contact the office directly.</p>
-      </div>
-
-      <div class="contact-grid">
-        <div class="contact-info">
-          <h3>Contact Details</h3>
-          <div class="contact-item">
-            <strong>Advocate</strong>
-            Prashant Yadav
-          </div>
-          <div class="contact-item">
-            <strong>Phone</strong>
-            +91 97584 32978
-          </div>
-          <div class="contact-item">
-            <strong>Office Address</strong>
-            In front of Collectorate Bar Association,
-            New Building, Police Line, Etah,
-            Uttar Pradesh – 207001
-          </div>
-          <div class="contact-item">
-            <strong>Consultation</strong>
-            Appointment requests are subject to confirmation.
-          </div>
-          <a class="btn" href="tel:+919758432978">Call Now</a>
-          <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/919758432978">WhatsApp</a>
-        </div>
-
-        <div class="form-card">
-          <h3>Send an Enquiry</h3>
-          <form id="enquiryForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="customerName">Your Name *</label>
-                <input id="customerName" name="customerName" type="text" maxlength="80" required placeholder="Enter your name">
-              </div>
-              <div class="form-group">
-                <label for="phone">Phone Number *</label>
-                <input id="phone" name="phone" type="tel" inputmode="tel" maxlength="15" required placeholder="Enter phone number">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="subject">Enquiry Category *</label>
-              <select id="subject" name="subject" required>
-                <option value="">Select a category</option>
-                <option value="Civil Law">Civil Law</option>
-                <option value="Criminal Law">Criminal Law</option>
-                <option value="Family Matters">Family Matters</option>
-                <option value="Property Disputes">Property Disputes</option>
-                <option value="Legal Drafting">Legal Drafting</option>
-                <option value="Consultation">General Consultation</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="message">Brief Enquiry *</label>
-              <textarea id="message" name="message" maxlength="1500" required placeholder="Briefly describe how we may contact you about your enquiry."></textarea>
-            </div>
-
-            <p class="privacy-note">
-              Do not submit confidential information, passwords, identity numbers
-              or sensitive case documents through this form. Sending a request
-              does not create an advocate-client relationship or confirm an appointment.
-            </p>
-
-            <button class="btn" id="submitBtn" type="submit">Submit Enquiry</button>
-            <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="form-card">
+<h3>Send an Enquiry</h3>
+<form id="enquiryForm">
+<div class="form-row">
+<div class="form-group"><label for="customerName">Your Name *</label><input id="customerName" type="text" maxlength="80" required placeholder="Enter your name"></div>
+<div class="form-group"><label for="phone">Phone Number *</label><input id="phone" type="tel" inputmode="tel" maxlength="15" required placeholder="Enter phone number"></div>
+</div>
+<div class="form-group">
+<label for="subject">Enquiry Category *</label>
+<select id="subject" required>
+<option value="">Select a category</option>
+<option value="Civil Law">Civil Law</option><option value="Criminal Law">Criminal Law</option>
+<option value="Family Matters">Family Matters</option><option value="Property Disputes">Property Disputes</option>
+<option value="Legal Drafting">Legal Drafting</option><option value="Consultation">General Consultation</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div class="form-group"><label for="message">Brief Enquiry *</label><textarea id="message" maxlength="1500" required placeholder="Briefly describe how we may contact you about your enquiry."></textarea></div>
+<p class="privacy-note">Do not submit confidential information, passwords, identity numbers or sensitive case documents through this form. Sending a request does not create an advocate-client relationship or confirm an appointment.</p>
+<button class="btn" id="submitBtn" type="submit">Submit Enquiry</button>
+<div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+</form>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <footer>
-  <div class="container">
-    <p><strong>Advocate Prashant Yadav</strong> · Etah, Uttar Pradesh</p>
-    <p>© <span id="year"></span> All Rights Reserved.</p>
-    <p>This website provides general information and is not legal advice.</p>
-  </div>
+<div class="container">
+<p><strong>Advocate Prashant Yadav</strong> · Etah, Uttar Pradesh</p>
+<p>© <span id="year"></span> All Rights Reserved.</p>
+<p>This website provides general information and is not legal advice.</p>
+</div>
 </footer>
 
 <div class="floating-actions">
-  <a class="float-btn" href="tel:+919758432978" aria-label="Call">☎</a>
-  <a class="float-btn whatsapp" href="https://wa.me/919758432978" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a>
+<a class="float-btn phone-link" href="tel:+919758432978" aria-label="Call">☎</a>
+<a class="float-btn whatsapp whatsapp-link" href="https://wa.me/919758432978" target="_blank" rel="noopener" aria-label="WhatsApp">◉</a>
 </div>
 
-<!-- Supabase JavaScript Library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image">
+<button class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+<img id="lightboxImage" src="" alt="Gallery image">
+</div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
 
-/* =========================================
-   SUPABASE CONFIGURATION
-   Publishable key is intended for browser use.
-   Never put a Supabase secret/service_role key here.
-========================================= */
+/* SUPABASE CONFIG */
+const SUPABASE_URL="https://ozkxorjvkryosimewbmb.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Xaknprt_uyiVgcOTkx3cqg_xkAnp_mt";
 
-const SUPABASE_URL = "https://ozkxorjvkryosimewbmb.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xaknprt_uyiVgcOTkx3cqg_xkAnp_mt";
+let supabaseClient=null;
+try{
+if(window.supabase){
+supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+}
+}catch(e){console.error("Supabase initialization:",e)}
 
-let supabaseClient = null;
-
-try {
-  if (window.supabase && SUPABASE_URL.startsWith("https://") &&
-      SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")) {
-    supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-    );
-  }
-} catch (error) {
-  console.error("Supabase initialization failed:", error);
+/* HELPERS */
+const $=id=>document.getElementById(id);
+function setText(id,value){
+if(value!==null&&value!==undefined&&String(value).trim()!==""){
+$(id).textContent=String(value);
+}
+}
+function digits(value){return String(value||"").replace(/\D/g,"")}
+function setContactLinks(phone){
+const d=digits(phone);
+if(d.length<10)return;
+const local=d.slice(-10);
+const international=d.length>10?d:"91"+local;
+document.querySelectorAll(".phone-link").forEach(a=>a.href="tel:+"+international);
+document.querySelectorAll(".whatsapp-link").forEach(a=>a.href="https://wa.me/"+international);
+setText("phoneText","+91 "+local.slice(0,5)+" "+local.slice(5));
 }
 
-/* =========================================
-   MOBILE NAVIGATION
-========================================= */
+/* MOBILE MENU */
+$("menuBtn").addEventListener("click",()=>$("navLinks").classList.toggle("open"));
+$("navLinks").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>$("navLinks").classList.remove("open")));
+$("year").textContent=new Date().getFullYear();
 
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
+/* SCROLL REVEAL */
+if("IntersectionObserver" in window){
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
 });
-
-navLinks.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => navLinks.classList.remove("open"));
-});
-
-/* =========================================
-   FOOTER YEAR
-========================================= */
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-/* =========================================
-   SCROLL REVEAL
-========================================= */
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-document.querySelectorAll(".reveal").forEach(el => {
-  revealObserver.observe(el);
-});
-
-/* =========================================
-   LOAD SERVICES FROM SUPABASE
-   Table: public.services
-   Columns: title, description, is_active, sort_order
-========================================= */
-
-async function loadServices() {
-  const status = document.getElementById("servicesStatus");
-
-  if (!supabaseClient) {
-    status.textContent = "Database connection could not be initialized. Showing sample services.";
-    return;
-  }
-
-  try {
-    const { data, error } = await supabaseClient
-      .from("services")
-      .select("title, description")
-      .eq("is_active", true)
-      .order("sort_order", { ascending: true });
-
-    if (error) throw error;
-
-    if (!data || data.length === 0) {
-      status.textContent = "No active services have been added in the admin database yet. Showing sample information.";
-      return;
-    }
-
-    const grid = document.getElementById("servicesGrid");
-    grid.replaceChildren();
-
-    data.forEach(service => {
-      const article = document.createElement("article");
-      article.className = "service-card";
-
-      const icon = document.createElement("div");
-      icon.className = "service-icon";
-      icon.textContent = "⚖️";
-
-      const heading = document.createElement("h3");
-      heading.textContent = service.title || "Legal Service";
-
-      const description = document.createElement("p");
-      description.textContent = service.description || "Contact the office for further information.";
-
-      article.append(icon, heading, description);
-      grid.appendChild(article);
-    });
-
-    status.textContent = "Practice areas loaded from the website database.";
-  } catch (error) {
-    console.error("Services loading error:", error);
-    status.textContent = "Could not load database services. Showing sample information.";
-  }
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+}else{
+document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
 }
 
-/* =========================================
-   ENQUIRY FORM
-   Table: public.enquiries
-   Columns: customer_name, phone, subject, message, status
-========================================= */
+/* LOAD WEBSITE CONTENT */
+async function loadWebsiteContent(){
+if(!supabaseClient)return;
+try{
+const {data,error}=await supabaseClient.from("site_content").select("content_key,content_value");
+if(error)throw error;
+const content={};
+(data||[]).forEach(item=>content[item.content_key]=item.content_value);
 
-const enquiryForm = document.getElementById("enquiryForm");
-const submitBtn = document.getElementById("submitBtn");
-const formMessage = document.getElementById("formMessage");
-
-function showFormMessage(message, type) {
-  formMessage.textContent = message;
-  formMessage.className = "form-message " + type;
+if(content.hero_title)setText("heroTitle",content.hero_title);
+if(content.hero_subtitle)setText("heroSubtitle",content.hero_subtitle);
+if(content.about_title)setText("aboutTitle",content.about_title);
+if(content.about_text)setText("aboutText",content.about_text);
+if(content.phone)setContactLinks(content.phone);
+if(content.address)setText("addressText",content.address);
+if(content.office_timing)setText("timingText",content.office_timing);
+}catch(e){console.error("Website content loading:",e)}
 }
 
-enquiryForm.addEventListener("submit", async event => {
-  event.preventDefault();
+/* LOAD SERVICES */
+async function loadServices(){
+const status=$("servicesStatus");
+if(!supabaseClient){
+status.textContent="Showing general practice-area information.";
+return;
+}
+try{
+const {data,error}=await supabaseClient.from("services")
+.select("title,description,sort_order")
+.eq("is_active",true)
+.order("sort_order",{ascending:true});
+if(error)throw error;
+if(!data||data.length===0){
+status.textContent="Showing general practice-area information.";
+return;
+}
+const grid=$("servicesGrid");
+grid.replaceChildren();
+data.forEach(service=>{
+const article=document.createElement("article");
+article.className="service-card";
+const icon=document.createElement("div");
+icon.className="service-icon";
+icon.textContent="⚖️";
+const heading=document.createElement("h3");
+heading.textContent=service.title||"Legal Service";
+const desc=document.createElement("p");
+desc.textContent=service.description||"Contact the office for further information.";
+article.append(icon,heading,desc);
+grid.appendChild(article);
+});
+status.textContent="Practice areas loaded from the website database.";
+}catch(e){
+console.error("Services loading:",e);
+status.textContent="Showing general practice-area information.";
+}
+}
 
-  if (!supabaseClient) {
-    showFormMessage("Database is not connected. Please contact the office by phone or WhatsApp.", "error");
-    return;
-  }
+/* LOAD GALLERY */
+async function loadGallery(){
+const grid=$("galleryGrid");
+if(!supabaseClient)return;
+try{
+const {data,error}=await supabaseClient.from("gallery")
+.select("title,image_url")
+.eq("is_active",true)
+.order("sort_order",{ascending:true});
+if(error)throw error;
+if(!data||data.length===0)return;
 
-  const customerName = document.getElementById("customerName").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const subject = document.getElementById("subject").value;
-  const message = document.getElementById("message").value.trim();
+grid.replaceChildren();
+data.forEach(item=>{
+if(!item.image_url)return;
+const card=document.createElement("div");
+card.className="gallery-card";
+const img=document.createElement("img");
+img.src=item.image_url;
+img.alt=item.title||"Office gallery image";
+img.loading="lazy";
+img.addEventListener("error",()=>card.remove());
+const caption=document.createElement("div");
+caption.className="gallery-caption";
+caption.textContent=item.title||"Gallery";
+card.append(img,caption);
+card.addEventListener("click",()=>{
+$("lightboxImage").src=item.image_url;
+$("lightbox").classList.add("open");
+});
+grid.appendChild(card);
+});
+if(!grid.children.length){
+grid.innerHTML='<div class="gallery-empty">No gallery images available.</div>';
+}
+}catch(e){
+console.error("Gallery loading:",e);
+}
+}
 
-  if (customerName.length < 2) {
-    showFormMessage("Please enter a valid name.", "error");
-    return;
-  }
-
-  if (!/^[0-9+\-\s()]{7,15}$/.test(phone)) {
-    showFormMessage("Please enter a valid phone number.", "error");
-    return;
-  }
-
-  if (!subject || message.length < 5) {
-    showFormMessage("Please select a category and enter a short enquiry.", "error");
-    return;
-  }
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Submitting...";
-  showFormMessage("", "");
-
-  try {
-    const { error } = await supabaseClient
-      .from("enquiries")
-      .insert([{
-        customer_name: customerName,
-        phone: phone,
-        subject: subject,
-        message: message,
-        status: "new"
-      }]);
-
-    if (error) throw error;
-
-    enquiryForm.reset();
-    showFormMessage(
-      "Your enquiry has been submitted. The office will contact you if appropriate. This is not an appointment confirmation.",
-      "success"
-    );
-  } catch (error) {
-    console.error("Enquiry submission error:", error);
-
-    if (error.code === "42501" || error.code === "PGRST301") {
-      showFormMessage("The database permission settings need attention. Please contact the office directly for now.", "error");
-    } else {
-      showFormMessage("Enquiry could not be submitted. Please try again or contact the office by phone or WhatsApp.", "error");
-    }
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Submit Enquiry";
-  }
+/* LIGHTBOX */
+function closeLightbox(){
+$("lightbox").classList.remove("open");
+$("lightboxImage").src="";
+}
+$("lightboxClose").addEventListener("click",closeLightbox);
+$("lightbox").addEventListener("click",e=>{
+if(e.target===$("lightbox"))closeLightbox();
+});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")closeLightbox();
 });
 
-/* =========================================
-   START DATABASE CONTENT LOADING
-========================================= */
+/* ENQUIRY FORM */
+const form=$("enquiryForm");
+const submitBtn=$("submitBtn");
+const formMessage=$("formMessage");
+function showMessage(message,type){
+formMessage.textContent=message;
+formMessage.className="form-message "+type;
+}
+form.addEventListener("submit",async event=>{
+event.preventDefault();
+if(!supabaseClient){
+showMessage("Database is not connected. Please contact the office by phone or WhatsApp.","error");
+return;
+}
+const customerName=$("customerName").value.trim();
+const phone=$("phone").value.trim();
+const subject=$("subject").value;
+const message=$("message").value.trim();
 
-loadServices();
+if(customerName.length<2){
+showMessage("Please enter a valid name.","error");return;
+}
+if(!/^[0-9+\-\s()]{7,15}$/.test(phone)){
+showMessage("Please enter a valid phone number.","error");return;
+}
+if(!subject||message.length<5){
+showMessage("Please select a category and enter a short enquiry.","error");return;
+}
+
+submitBtn.disabled=true;
+submitBtn.textContent="Submitting...";
+showMessage("","");
+try{
+const {error}=await supabaseClient.from("enquiries").insert([{
+customer_name:customerName,
+phone:phone,
+subject:subject,
+message:message,
+status:"new"
+}]);
+if(error)throw error;
+form.reset();
+showMessage("Your enquiry has been submitted. The office will contact you if appropriate. This is not an appointment confirmation.","success");
+}catch(e){
+console.error("Enquiry submission:",e);
+showMessage("Enquiry could not be submitted. Please try again or contact the office by phone or WhatsApp.","error");
+}finally{
+submitBtn.disabled=false;
+submitBtn.textContent="Submit Enquiry";
+}
+});
+
+/* START */
+(async()=>{
+await loadWebsiteContent();
+await Promise.all([loadServices(),loadGallery()]);
+})();
 </script>
 </body>
 </html>
